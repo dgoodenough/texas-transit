@@ -56,5 +56,28 @@ class BestCaseTests(unittest.TestCase):
             self.assertEqual((h.count('src="growth.js"'), h.count("data-growth="), h.count("growthSwitch(T);")), (1, 1, 1), page)
 
 
+class MetroPageTests(unittest.TestCase):
+    def test_each_metro_map_has_a_best_case_twin(self):
+        folder = os.path.join(ROOT, "docs", "metros")
+        std = [f for f in os.listdir(folder) if f.endswith(".html") and not f.endswith("-best.html")]
+        self.assertEqual(len(std), 5)
+        for f in std:
+            mid = f[:-5]
+            for name, here in ((f, f), (f"{mid}-best.html", f"{mid}-best.html")):
+                with open(os.path.join(folder, name), encoding="utf-8") as fh:
+                    h = fh.read()
+                self.assertEqual(h.count("data-growth"), 1, name)
+                self.assertIn(f'<a href="{here}" aria-current="true">', h)
+                self.assertIn(f'href="{mid}.html"', h)
+                self.assertIn(f'href="{mid}-best.html"', h)
+                self.assertEqual(h.count("../map.html?growth=best"), int("-best" in name), name)
+
+    def test_the_best_case_trip_planner_hands_over_to_the_best_case_maps(self):
+        for name, best in (("intercity.json", False), ("intercity_best.json", True)):
+            pages = [v["page"] for v in data(name)["local"].values() if v["page"].startswith("metros/")]
+            self.assertTrue(pages)
+            self.assertEqual({p.endswith("-best.html") for p in pages}, {best})
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -231,7 +231,7 @@ Promise.all([fetch(growthData("timeline")).then(r => r.json()), fetch(growthData
     if (!m) return;
     const n = (byM[m.id] || []).length;
     if (m.id !== "dfw" && !n) { document.getElementById("findnote").innerHTML = `No corridor in ${m.name.split(" (")[0]} reaches the density for BRT or rail; its intercity station is on <a href="map.html">the map</a>.`; return; }
-    location.href = m.id === "dfw" ? "https://dgoodenough.github.io/dfw-transit/map.html" : m.page || keepGrowth(`plan.html?metro=${m.id}#urb-h`);
+    location.href = m.id === "dfw" ? "https://dgoodenough.github.io/dfw-transit/map.html" : keepGrowth(m.page || `plan.html?metro=${m.id}#urb-h`);
   });
   // schedules
   document.querySelector("#scen tbody").innerHTML = ["ratio", "metros_first", "whole_map"].map(k => {
