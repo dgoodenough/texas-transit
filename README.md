@@ -185,3 +185,7 @@ Every input, its source and the script that fetches it is listed in [`data/READM
 - **Growth is a trend, not an official projection** (Texas 43M in 2050).
 - **Some interstate riders are missing.** Kansas City, Memphis and Albuquerque add little, because the data only has
   trips with a Texas end. Monterrey (0.13M trips a year) is a gravity estimate past the border.
+
+## License
+
+[MIT](LICENSE). Covers the code and my own network data, not the third-party datasets or basemaps.
