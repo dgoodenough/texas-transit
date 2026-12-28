@@ -28,16 +28,5 @@ station,N0026,Business 83 / 29th Street,Business 83 / 29th Street,,cross streets
 station,N0027,Business 83 / Bentsen,Business 83 / Bentsen,,cross streets Business 83 x Bentsen (244 m)
 station,N0028,Business 83 / Shary,Richard Thompson Stadium,,landmark Richard Thompson Stadium (176 m)
 station,N0029,Shary Road,Shary / Griffin,,cross streets Shary x Griffin (129 m)
-station,N0030,Sam Houston / Fir,Sam Houston / Fir,,cross streets Sam Houston x Fir (295 m)
-station,N0031,Sam Houston / Cage,Sam Houston / Cage,,cross streets Sam Houston x Cage (75 m)
-station,N0032,Sam Houston / Jackson,Sam Houston / Jackson,,cross streets Sam Houston x Jackson (350 m)
-station,N0033,Expressway 83 / McColl,Expressway 83 / McColl,,cross streets Expressway 83 x McColl (227 m)
-station,N0034,McColl / Yuma,McColl / Yuma,,cross streets McColl x Yuma (234 m)
-station,N0035,McColl / el Rancho,McColl / el Rancho,,cross streets McColl x el Rancho (151 m)
-station,N0036,McColl Road,McColl Road,,street South McColl Road (0 m)
-station,N0037,365 Tollway,365 Tollway,,street 365 Tollway (118 m)
-station,N0038,McColl / Dicker,McColl / Dicker,,cross streets McColl x Dicker (101 m)
-station,N0039,McColl / Olmo,McColl / Olmo,,cross streets McColl x Olmo (74 m)
-line,G01,Colonel Rowe / Trenton - Kelly / Fir BRT,Colonel Rowe BRT,#8e24aa,BRT: 57% of it on Colonel Rowe
-line,G02,6th Street / Border - Shary / Griffin BRT,Business 83-Hooks BRT,#00897b,"BRT: 38% on Business 83, 20% on Hooks"
-line,G03,Kelly / Fir - McColl / Hi Line BRT,McColl BRT,#3949ab,BRT: 65% of it on McColl
+line,G01,Colonel Rowe / Trenton - Kelly / Fir BRT,North McAllen–Pharr BRT,#8e24aa,hand fix
+line,G02,6th Street / Border - Shary / Griffin BRT,Weslaco–Mission BRT,#00897b,hand fix

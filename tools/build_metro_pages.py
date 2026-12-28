@@ -42,6 +42,17 @@ def schedules(metro_id):
     return out
 
 
+def drop_dfw_goal(path):
+    """The trips chart's dotted 2M line is Dallas-Fort Worth's target: take it off the other metros' pages."""
+    with open(path, encoding="utf-8") as f:
+        h = f.read()
+    i = h.index('let svg = `<line class="goal"')
+    h = h[:i] + "let svg = '';" + h[h.index("\n", i):]
+    assert h.count(".concat([2e6])") == 1
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(h.replace(".concat([2e6])", ""))
+
+
 def main(ids):
     import urban_metros
     sys.path = [p for p in sys.path if "dfw-transit" not in p]
@@ -62,6 +73,7 @@ def main(ids):
         pages.build(mid, schedules(mid), LABELS, os.path.join(OUT, f"{mid}.html"),
                     policies=urban_metros.policies(m), budget_musd_per_year=m["budget_musd"] / 30,
                     title=f"{name} Transit", sub=sub, back_href="../map.html", back_text="The statewide map", start_year=2050)
+        drop_dfw_goal(os.path.join(OUT, f"{mid}.html"))
         print(f"{mid}: {time.time() - t0:.0f}s")
 
 

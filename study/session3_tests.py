@@ -44,6 +44,8 @@ def stressed(projects):
         for k in ("benefit", "wider", "agglom", "fares", "trips_day", "trips_year", "flights_day"):
             if p.get(k):
                 p[k] *= STRESS["riders"]
+        if p.get("outside"):
+            p["outside"] *= STRESS["cost"]
     return ps
 
 
@@ -55,7 +57,7 @@ def order_test(projects, budget, pop, dfw):
     def value(ps, o):
         ps = copy.deepcopy(ps)
         _, spend = timing.schedule_in_order(ps, budget, o)
-        return timing.pv_net(ps, spend, pop, dfw)
+        return timing.pv_net(ps, spend, pop, dfw) - timing.pv_outside(ps)
     ps = stressed(projects)
     for p in ps:
         timing.ratio(p)

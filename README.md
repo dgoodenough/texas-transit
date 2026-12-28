@@ -8,38 +8,50 @@ What if all of Texas built transit like Dallas-Fort Worth? This is a hypothetica
 high-speed rail across the Texas Triangle, urban systems in the metros, conventional rail to
 neighbouring states, and air travel modelled alongside. Speculative, not an official plan.
 
-**At DFW Transit's spending rate per resident, $9.0B a year to 2100 builds 16 high-speed corridors
-(4,766 km), 7 conventional rail routes and 80 metro lines outside DFW.** By 2100 they carry 106M intercity
-trips a year and, with DFW's own plan, 4.9M new metro trips a day. Only 17 of the 103 projects return
-more than they cost.
-
 It is the statewide sibling of [DFW Transit](https://github.com/dgoodenough/dfw-transit),
 which stays its own site. This repo reuses that project's model code: the demand model
 (`dfwt/`) and the from-scratch network generator for any US metro (`metro/`).
 
 ## What it finds
 
+<!-- results: written by study/plan_record.py -->
+
+At DFW Transit's spending rate per resident, $9.0B a year to 2100 builds 16 high-speed corridors, 7 conventional rail routes and 73 metro lines outside Dallas-Fort Worth. 9 of the 96 projects return more than they cost.
+
 | Layer | Projects | Built by 2100 | Benefit per $1 of cost | Return $1 or more |
 |---|---|---|---|---|
-| Metro rail and BRT, 24 metros outside DFW | 80 | $159.1B | $0.87 | 16 |
-| High-speed rail | 16 | $429.3B | $0.55 | 1 (Dallas - Houston) |
-| Conventional trains | 7 | $14.1B | $0.17 | 0 |
+| Metro rail and BRT outside Dallas-Fort Worth | 73 | $110.1B | $0.69 | 9 |
+| High-speed rail | 16 | $429.3B | $0.33 | 0 |
+| Conventional trains | 7 | $14.1B | $0.12 | 0 |
 
-DFW runs its own plan on $135.0B of the same budget. From [`study/timing.md`](study/timing.md), projects
-built best ratio first.
+Best ratio first, the plan's main schedule (every figure is from the last run):
 
-- **High-speed rail** ([`study/hsr_options.md`](study/hsr_options.md)): the first four of the 16 corridors link
-  the big four metros. Houston - San Antonio, Dallas - Houston, Dallas - Austin and Austin - San Antonio carry
-  32.7M trips a year in 2050 for $109B.
-- **Metros** ([`study/urban_metros.md`](study/urban_metros.md)): on today's land use the generated networks carry
-  902,000 daily transit trips against 96,000 today, for $138B of a $350B budget. Houston alone is $65B and
-  376,000 trips. Twelve metros get no line, because nothing there is dense enough for rail or BRT.
-- **Transit's share in 2100:** Houston reaches 6.6% of commutes, San Antonio 8.7%, Austin 10.6% and El Paso 8.6%,
-  against DFW's 7.3% under its own plan.
+| | 2050 | 2100 |
+|---|---|---|
+| New daily transit trips in the metros, Dallas-Fort Worth included | 1.76M | 3.96M |
+| Intercity rail trips a year | 27.1M | 70.6M |
+| Running cost not covered by fares, a year | $3.7B | $7.6B |
+
+- **High-speed rail:** 16 of 16 corridors open by 2100. The first four:
+
+| Corridor | Opens | Capital | Trips a year (2050 travel) | Back per dollar |
+|---|---|---|---|---|
+| Texas Central: Dallas - Brazos Valley - Houston | 2033 | $34.5B | 9.3M | 0.68 |
+| I-10: Houston - Columbus - Seguin - San Antonio | 2035 | $29.4B | 7.5M | 0.67 |
+| I-35 north: Dallas - Waco - Temple - Austin | 2042 | $29.3B | 6.6M | 0.63 |
+| I-35 south: Austin - San Marcos - San Antonio | 2047 | $15.8B | 3.6M | 0.64 |
+
+- **Metros outside Dallas-Fort Worth:** 73 lines, 73 of them open by 2100, $110.1B in the prices of the years they open.
+- **Commutes by transit with every line built, 2100:** Houston 6.1%, San Antonio 8.0%, Austin 10.3%, El Paso 7.4%.
+
+<!-- /results -->
+
+The December 2026 review ([`study/review.md`](study/review.md)) lists what was changed to get here, and why most returns came down.
+
 - **Interstate rail** ([`study/interstate_rail.md`](study/interstate_rail.md)): at four trains a day, I-20 (Dallas -
-  Shreveport - Jackson, 0.88M new trips a year for $2.6B) and the Sunset route (Houston - New Orleans, 0.60M for
+  Shreveport - Jackson, 0.60M new trips a year for $2.6B) and the Sunset route (Houston - New Orleans, 0.50M for
   $2.1B) lead. All seven routes together are $14B of capital and run about $330M a year more than fares bring in.
-  On the same routes, high-speed rail carries seven to ten times the riders, at 40-60% of the riders per
+  On the same routes, high-speed rail carries four to seventeen times the riders, at 25-75% of the riders per
   dollar of capital.
 - **The branches need money of their own.** Brownsville, Laredo, Lubbock and Amarillo, El Paso and Oklahoma City
   all open by 2069 with cheaper delivery and a ring-fenced program, against 2100 without
@@ -66,7 +78,8 @@ built best ratio first.
 - **Everything is valued the same way.** Travellers' gain from the logit models, plus wider benefits
   (`texas/benefits.json`: congestion, crashes and emissions for each car-km off the road and air passenger-km out of
   the sky, and agglomeration), plus fares minus operating cost, over capital plus the operating deficit, across 50
-  years at 3%. Projects go best ratio first and the budget is spent whether or not a ratio reaches 1.
+  years at 3%, with interest while a line is being built. Projects go best ratio first, in the order a search over the
+  schedule finds best, with those returning at least half their cost ahead of weaker ones, and the budget is spent whether or not a ratio reaches 1.
 - **Three schedules, not one.** *Best ratio first* builds whatever returns the most next. *Metros first* gives each
   metro its own budget stream and builds the metros decades sooner. *The whole map* builds the high-speed branches
   decades sooner, with cheaper delivery and a ring-fenced Connectivity Program.
@@ -74,7 +87,7 @@ built best ratio first.
   street profile, `study/brt_streets.md`): 2% of BRT km on highways or their frontage roads, down from 13%, and 2.57M
   people + jobs within 400 m of a BRT line, up from 2.33M.
 - **Land near stations helps pay.** A Tax Increment Reinvestment Zone plus a Public Improvement District, borrowed
-  against when a line opens, pays about 15% of the urban lines' capital.
+  against when a line opens, pays about 22% of the urban lines' capital.
 
 ## How it works
 
@@ -104,8 +117,8 @@ built best ratio first.
 | Study | What it covers |
 |---|---|
 | `data/README.md` | The inputs: county zones, LODES county commutes, airline city-pair passengers, TxDOT corridor counts and NextGen NHTS long-distance trips |
-| `study/hsr_first_look.md` | With today's travel, Texas Central carries about 4.9M trips a year (Dallas - Houston 1.6M of them) and a Texas Triangle about 22M |
-| `study/hsr_options.md` | The corridors (`texas/hsr.py`) ranked by new riders per dollar in 2050, with trend growth (`tools/build_growth.py`) and induced trips |
+| `study/hsr_first_look.md` | An early look, out of date: with today's travel, Texas Central carries about 4.9M trips a year (Dallas - Houston 1.6M of them) and a Texas Triangle about 22M |
+| `study/hsr_options.md` | The corridors (`texas/hsr.py`) ranked by new riders per dollar in 2050, with trend growth (`tools/build_growth.py`, scaled so the country adds up to the Census projection), induced trips, and trains added where seats run short |
 | `study/hsr_houston_west.md` | At flat unit costs, one line Houston - Austin - San Antonio beat a wye, the I-10 line and the T-Bone per dollar; splitting trains at a junction halves each branch's frequency. With costs by context, `hsr_options.md` now ranks the I-10 line first |
 | `study/urban_metros.md` | A generated rail and BRT network for each other metro, with its growth, station-area land use, policies and shares in 2050 and 2100 |
 | `study/interstate_rail.md` | The seven conventional corridors, and high-speed rail on the same routes |
@@ -148,6 +161,8 @@ python -m unittest discover -s tests
 In this order (`build_site.py` runs twice, because the second run links the metro pages):
 
 ```
+python study/metro_values.py    # only if a metro's lines, growth or costs changed
+python tools/build_dfw.py       # only if DFW's plan changed
 python study/timing.py
 python study/decade_review.py
 python study/plan_record.py
@@ -178,13 +193,13 @@ python study/urban_metros.py calibrate && python study/urban_metros.py generate 
 
 Every input, its source and the script that fetches it is listed in [`data/README.md`](data/README.md).
 
-- **Running it isn't paid for.** By 2100 the network costs $4.5B a year more to operate than fares bring in, and the
+- **Running it isn't paid for.** By 2100 the network costs billions a year more to operate than fares bring in (above), and the
   budget covers only capital.
 - **Infrequent rail is overrated.** At its constant the model puts 16,000 riders a day on Austin's Red Line, and NTD
   counts 1,600.
-- **Growth is a trend, not an official projection** (Texas 43M in 2050).
+- **Growth follows county trends, scaled so the country adds up to the Census projection** (Texas 39M in 2050, 47M in 2100).
 - **Some interstate riders are missing.** Kansas City, Memphis and Albuquerque add little, because the data only has
-  trips with a Texas end. Monterrey (0.13M trips a year) is a gravity estimate past the border.
+  trips with a Texas end. Monterrey (0.17M trips a year) is a gravity estimate past the border.
 
 ## License
 

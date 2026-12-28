@@ -69,8 +69,8 @@ station,N0067,Joe Battle / Bob Hope,Joe Battle / Bob Hope,,cross streets Joe Bat
 station,N0068,Joe Battle / Paseo del Este,Joe Battle / Paseo del Este,,cross streets Joe Battle x Paseo del Este (164 m)
 station,N0069,Rojas / Gateway,Rojas / Gateway,,"nearest streets Rojas (0 m), Gateway (760 m)"
 line,G01,Downtown El Paso - Balboa / Cadiz BRT,Mesa BRT,#8e24aa,BRT: 86% of it on Mesa
-line,G02,Pellicano / George Dieter - Nonap / Mark Twain BRT,Rojas BRT,#00897b,BRT: 74% of it on Rojas
-line,G03, BRT,Gateway-Zaragoza BRT,#3949ab,"BRT: 37% on Gateway, 29% on Zaragoza"
-line,G04,Pellicano / George Dieter - Prince Edward / Rushing BRT,University Medical Center-East-Rushing BRT,#c0ca33,"BRT: no street carries most of it, so its two ends"
+line,G02,Pellicano / George Dieter - Nonap / Mark Twain BRT,East El Paso–Horizon City BRT,#00897b,hand fix
+line,G03, BRT,Far East El Paso–Airport BRT,#3949ab,hand fix
+line,G04,Pellicano / George Dieter - Prince Edward / Rushing BRT,East–Northeast El Paso BRT,#c0ca33,hand fix
 line,G05,Downtown El Paso - Pellicano / George Dieter Metro,Red Line,#d32f2f,rail: the next colour
-line,G06,John Hayes / Pebble Hills - Nonap / Mark Twain BRT,Joe Battle-Rojas BRT,#e64a19,"BRT: 42% on Joe Battle, 23% on Rojas"
+line,G06,John Hayes / Pebble Hills - Nonap / Mark Twain BRT,Joe Battle BRT,#e64a19,hand fix

@@ -7,7 +7,9 @@ calibrated to the NHTS).
 
 Writes data/flows/nhts_od_2022_texas.csv: every zone pair with a Texas end (origin or
 destination), with annual trips in total and by mode (air, rail, vehicle, and atf: active
-transportation and ferries) and purpose (work, non-work). Downloads the national file
+transportation and ferries) and purpose (work, non-work), and vehicle_50mi, the vehicle trips
+that were themselves 50 miles (80 km) or longer: between neighbouring metros most car trips are
+short ones across the county line, which nobody makes by intercity train. Downloads the national file
 (24 MB zipped) into data/raw/nhts/ the first time.
 """
 import csv
@@ -21,6 +23,7 @@ URL = "https://nhts.ornl.gov/od/assets/data/2022_Passenger_OD_Annual.zip"
 KEEP = ["origin_zone_id", "destination_zone_id", "origin_zone_name", "destination_zone_name",
         "origin_state", "destination_state", "annual_total_trips", "mode_air", "mode_rail",
         "mode_vehicle", "mode_atf", "purpose_work", "purpose_nonwork"]
+LONG = ("50_75", "75_100", "100_150", "150_300", "gt300")   # the survey's trip-length bins, miles
 
 
 def main():
@@ -34,12 +37,12 @@ def main():
     with zipfile.ZipFile(path) as z, open(out, "w", newline="", encoding="utf-8") as f:
         name = next(x for x in z.namelist() if x.lower().endswith(".csv"))
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(KEEP)
+        w.writerow(KEEP + ["vehicle_50mi"])
         with z.open(name) as src:
             for r in csv.DictReader(io.TextIOWrapper(src, encoding="utf-8")):
                 if "TX" not in (r["origin_state"], r["destination_state"]) or r["annual_total_trips"] in ("", "0"):
                     continue
-                w.writerow([r[k] for k in KEEP])
+                w.writerow([r[k] for k in KEEP] + [round(sum(float(r[f"vehicle_{b}mi"] or 0) for b in LONG))])
                 n += 1
                 trips += int(float(r["annual_total_trips"]))
     print(f"{out}: {n:,} zone pairs with a Texas end, {trips / 1e9:.2f}B trips a year")

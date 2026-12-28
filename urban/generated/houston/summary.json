@@ -5,61 +5,59 @@
  "pop": 7149642.0,
  "jobs": 3347878.0,
  "budget_musd": 165129,
- "capital_musd": 65437.48883636115,
- "opex_new_musd": 1426.6442821703931,
- "lines": 30,
+ "capital_musd": 65029.605652171005,
+ "opex_new_musd": 1409.5,
+ "lines": 29,
  "by_mode": {
   "brt": {
-   "lines": 19,
-   "km": 460.51342721104163,
-   "capital_musd": 15774.594815809758
+   "lines": 18,
+   "km": 449.1424482768766,
+   "capital_musd": 14181.246806489173
   },
   "metro": {
    "lines": 7,
-   "km": 252.83941732849954,
-   "capital_musd": 47087.93392076944
+   "km": 254.96981315688424,
+   "capital_musd": 40867.51334849178
   },
   "commuter": {
    "lines": 4,
-   "km": 241.70555909084646,
-   "capital_musd": 12246.595238376402
+   "km": 241.70097157230984,
+   "capital_musd": 9980.84549719005
   }
  },
  "stations_new": 462,
  "existing_lines": 4,
- "pop_800m": 0.18691677149709035,
+ "pop_800m": 0.18443384997458614,
  "pop_800m_today": 0.019600701685482995,
- "trips_today": 66571.0130673025,
- "trips": 376154.6710928103,
- "boardings": 474973.1718174359,
- "jobs_45": 98735.93815235757,
+ "trips_today": 66016.2278092909,
+ "trips": 371629.9467472686,
+ "boardings": 469321.43929631705,
+ "jobs_45": 97599.91396584747,
  "jobs_45_today": 23428.019035580506,
  "asc": 0.875,
  "asc_note": "calibrated here (asc +0.875; DFW +0.430): today's lines carry 43,920 weekday boardings (NTD 2024 average typical weekday, 60008 LR 42,946 + 60008 RB 974); with a policy package on top (growth.tod, growth.capture, access.feeder, access.micromobility, access.kiss_ride, access.walk_max_m, access.walk_circuity, access.pnr_min_km, access.pnr_suburban, ridership.parking_policy)",
  "minutes": 111.50062111616134,
- "feeder_boardings": 143719.815220378,
- "feeder_boardings_today": 33365.834495618496,
- "feeder_opex_musd": 198.63716530456708,
  "commutes": 2383979.7416098914,
- "share": 0.04152219484607156,
+ "share": 0.04102272880101482,
  "future": {
   "2050": {
-   "trips": 770891.8971058418,
-   "trips_today_lines": 174300.34887850282,
-   "pop": 11382590.28470674,
-   "jobs": 5102508.637694496,
-   "share": 0.05583328729142512,
-   "share_today_lines": 0.012624028726290952,
-   "feeder_opex_musd": 360.75560908271433
+   "trips": 671919.2097672716,
+   "trips_today_lines": 148368.94174073904,
+   "pop": 10220183.41371733,
+   "jobs": 4627679.57836965,
+   "share": 0.053658341249697754,
+   "share_today_lines": 0.011848494865236224,
+   "feeder_opex_musd": 768.0148766548247
   },
   "2100": {
-   "trips": 1389104.228610822,
-   "trips_today_lines": 248896.76345155796,
-   "pop": 17334966.532278012,
-   "jobs": 7772526.8441443695,
-   "share": 0.06604745216605831,
-   "share_today_lines": 0.011834243060935301,
-   "feeder_opex_musd": 694.434329737287
+   "trips": 972691.1275751314,
+   "trips_today_lines": 210032.62518323842,
+   "pop": 12911901.065486252,
+   "jobs": 5848080.289616425,
+   "share": 0.0614674355098651,
+   "share_today_lines": 0.013272627329913817,
+   "feeder_opex_musd": 963.7819132749814
   }
- }
+ },
+ "valued": "study/metro_values.py"
 }

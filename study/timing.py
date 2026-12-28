@@ -6,10 +6,10 @@ Writes study/timing.md and docs/data/timeline.json (the site's data).
 
 1. Projects.
    - Urban: each line the generator chose in the metros outside DFW (urban/generated/<id>/candidates.csv),
-     its daily trips the model's metro total (study/urban_metros.md) shared out by the full model's
-     value of each line (model_trips). Within a metro, lines open in the generator's order, best
-     value per $ first.
-   - High-speed rail: the 14 corridors in study/hsr_options.md's order, each counted on top of the
+     valued by study/metro_values.py: the daily trips it adds to the lines before it, and the track,
+     platforms and garages they didn't already build. Within a metro, lines open in that order, in which
+     each meets a line already open, best value per $ first.
+   - High-speed rail: the 16 corridors in study/hsr_options.md's order, each counted on top of the
      ones before it (2050 travel).
    - Conventional: the seven corridors at four trains a day (study/interstate_rail.md), Kansas
      City after the Heartland Flyer and Memphis after I-20.
@@ -19,7 +19,9 @@ Writes study/timing.md and docs/data/timeline.json (the site's data).
      coefficient's worth per new transit trip, 1 / URBAN_B_PER_DOLLAR = $8, on 300 weekday-
      equivalent days a year (dfw-transit config.json); non-commute trips are assumed to gain as much.
    Fares and operating cost (urban fares URBAN_FARE a trip; urban operating cost includes the feeder buses
-   the network adds, at DFW Transit's $ per feeder boarding). Benefit-cost ratio over 50 years at
+   the policies add, at DFW Transit's $ per bus-hour). Capital carries 3% interest until a project opens,
+   high-speed rail runs enough trains to seat its riders, and metro lines are priced in the year they
+   open (DFW Transit's falling costs). Benefit-cost ratio over 50 years at
    3% (PV_FACTOR): travellers' gain (plus any operating surplus) over capital plus the operating
    deficit, valued over the 50 years from each project's opening, with travel growing: intercity
    projects modelled at 2030, 2050, 2075 and 2100 travel (each county's trend, tools/build_growth.py);
@@ -34,6 +36,7 @@ Writes study/timing.md and docs/data/timeline.json (the site's data).
 """
 import copy
 import csv
+import functools
 import json
 import math
 import os
@@ -53,6 +56,7 @@ STATE_MUSD = DFW_MUSD / DFW_POP * TEXAS_POP_2020         # $9.0B a year
 OTHER_MUSD = STATE_MUSD - DFW_MUSD
 URBAN_B_PER_DOLLAR, URBAN_DAYS, URBAN_FARE = 0.125, 300, 1.25
 PV_FACTOR = (1 - 1.03 ** -50) / 0.03                      # 25.7
+CAPITAL_RATE = 0.03                                       # interest on money spent before a line opens
 BUILD_YEARS = {"metro": 5, "brt": 2, "commuter": 4, "streetcar": 3, "hsr": 8, "conventional": 3}
 HSR_YEAR = 2050
 URBAN_BASE_YEAR = HSR_YEAR   # urban values at 2050 travel too, when the metro has its 2050 run
@@ -203,21 +207,52 @@ def outgrows(metro_id):
     return bool(a and b and b / a > pop[2100] / pop[2020])
 
 
+def interest(build):
+    """What a project's money costs by the time it opens, over what was spent: `build` years of equal spending,
+    each carried at CAPITAL_RATE from mid-year to opening. The ratio's benefits start at opening, so its cost has
+    to be worth the same year (study/review.md, item 1: before, eight years of building were interest-free)."""
+    return sum((1 + CAPITAL_RATE) ** (k + 0.5) for k in range(build)) / build
+
+
+@functools.lru_cache(maxsize=None)
+def price(year, mode):
+    """Unit costs in `year` over 2025's for a metro line opening then: DFW Transit's falling costs (config.json
+    cost_efficiency: 25% by 2055 as a steady program matures), which its own spending and every metro's map already
+    use. High-speed rail has its own learning curve (texas/hsr.py)."""
+    sys.path.insert(0, os.path.join(ROOT, "vendor", "dfw-transit"))
+    from dfwt import config
+    from dfwt.network import cost_factor
+    return cost_factor(config.load(), year, mode)
+
+
+def set_price(pr):
+    """A metro line's capital in the prices of the year it opens (its value_year; 2050 before it has one)."""
+    if pr.get("capital_2025"):
+        pr["capital"] = pr["capital_2025"] * price(pr.get("value_year") or URBAN_BASE_YEAR, pr["mode"])
+        pr["bond"] = min(pr["bond_full"], pr["capital"])
+
+
 def urban_projects():
+    """The metros' lines, in the order study/metro_values.py builds them: each with the riders it adds to the ones
+    before it and the track, platforms and garages they didn't already build."""
     reg = json.load(open(os.path.join(ROOT, "urban", "metros.json"), encoding="utf-8"))
     out = []
     for m in reg["metros"]:
         d = os.path.join(URBAN_GENERATED, m["id"])
-        s = json.load(open(os.path.join(d, "summary.json"), encoding="utf-8"))
+        with open(os.path.join(d, "summary.json"), encoding="utf-8") as f:
+            s = json.load(f)
         cpath = os.path.join(d, "candidates.csv")
         if not os.path.exists(cpath):   # no corridor dense enough for a candidate (study/urban_metros.md)
             continue
         rows = [r for r in csv.DictReader(open(cpath, encoding="utf-8")) if r["status"] == "chosen"]
-        rows.sort(key=lambda r: int(r["order"]))
-        # each line's share of the metro's riders: the full model's value of it (model_trips, DFW Transit's
-        # metro/modelselect.py) when the generator chose by the full model, else the sketch's new trips
-        share_of = (lambda r: float(r["model_trips"])) if all(r.get("model_trips") for r in rows) else \
-            (lambda r: float(r["new_trips"]))
+        if not rows:
+            continue
+        with open(os.path.join(d, "values.csv"), encoding="utf-8") as f:
+            val = {r["cand_id"]: r for r in csv.DictReader(f)}
+        with open(os.path.join(d, "lines.csv"), encoding="utf-8") as f:
+            line_name = {r["line_id"]: r["name"] for r in csv.DictReader(f)}   # with urban/names/'s hand fixes
+        rows.sort(key=lambda r: int(val[r["cand_id"]]["order"]))
+        share_of = lambda r: max(float(val[r["cand_id"]]["trips_added"]), 0.0)  # noqa: E731
         sketch = sum(share_of(r) for r in rows)
         model, traj, base_year = urban_trajectory(s)
         # the feeder buses the network adds (study/urban_metros.py), in the base year, shared out like the riders
@@ -233,16 +268,18 @@ def urban_projects():
             fares = trips * URBAN_FARE * URBAN_DAYS / 1e6
             pid = f"{m['id']}:{r['cand_id']}"
             out.append({"id": pid, "layer": "urban", "metro": m["id"], "metro_name": m["name"].split(",")[0].split(" (")[0],
-                        "name": r["name"], "mode": r["mode"], "km": float(r["km"]),
-                        "capital": float(r["capital_musd"]),
+                        "name": line_name[val[r["cand_id"]]["line_id"]], "mode": r["mode"], "km": float(r["km"]),
+                        "capital": float(val[r["cand_id"]]["capital_added_musd"]),
+                        "capital_2025": float(val[r["cand_id"]]["capital_added_musd"]), "bond_full": bond * bond_mult,
                         "opex": float(r["opex_musd_yr"]) + max(feeder, 0.0) * (share_of(r) / sketch if sketch else 0.0),
                         "fares": fares,
                         "benefit": benefit, "trips_day": trips, "trips_year": trips * URBAN_DAYS,
                         "wider": trips * URBAN_WIDER_PER_TRIP * URBAN_DAYS / 1e6,
                         "agglom": benefit * BEN["agglomeration_share"]["urban"],
                         "district_pop": dp, "district_jobs": dj, "new_stations": dn,
-                        "land_tax_year": tax_year, "bond": min(bond * bond_mult, float(r["capital_musd"])),
+                        "land_tax_year": tax_year, "bond": 0.0,
                         "base_year": base_year, "traj": traj, "after": [prev] if prev else [], "build": BUILD_YEARS[r["mode"]]})
+            set_price(out[-1])
             prev = pid
     return out
 
@@ -263,6 +300,7 @@ def hsr_projects(log=print, asc=None, year=HSR_YEAR):
     tx = {k: v for k, v in base.items() if "TX" in (zones[k[0]]["state"], zones[k[1]]["state"])}
     growth = ic.zone_growth(zones, year)
     prev = {"rail": 0.0, "benefit": 0.0, "fares": 0.0, "air": 0.0, "flights": 0.0, "vkm": 0.0, "pkm": 0.0}
+    prev_opex = (0.0, 0.0)
     out = []
     for i, cid in enumerate(order):
         built = order[:i + 1]
@@ -282,13 +320,19 @@ def hsr_projects(log=print, asc=None, year=HSR_YEAR):
                     tot["fares"] += (r["new"]["rail"] + r["new"]["induced"]) * los[2]
         d = {k: tot[k] - prev[k] for k in tot}
         prev = tot
+        # trains: the timetable's, and more where its riders need them (hsr.pattern_opex_musd); the second part grows
+        # with travel, so it is kept apart
+        timetable = hsr.pattern_opex_musd(built)
+        extra = hsr.pattern_opex_musd(built, ic.link_riders(res, zones, net, p["hsr"].get("min_km", p["min_km"]))) - timetable
+        opex = timetable - prev_opex[0], extra - prev_opex[1]
+        prev_opex = timetable, extra
         cap = hsr.capital_musd([cid], built=order[:i])
         out.append({"id": f"hsr:{cid}", "layer": "hsr", "name": hsr.CORRIDORS[cid][0], "mode": "hsr",
                     "km": hsr.track_km([cid]), "capital": cap,
                     # the track outside Texas: paid by the state it runs in, with the federal money that comes with it
                     "outside": finance.paid_by_others(cap, finance.corridor_shares(cid)),
                     # the network's operating cost as run in service patterns (hsr.services_for), with it less without it
-                    "opex": hsr.pattern_opex_musd(built) - (hsr.pattern_opex_musd(order[:i]) if i else 0.0),
+                    "opex": opex[0], "opex_riders": opex[1],
                     "fares": d["fares"] * 365 / 1e6, "benefit": d["benefit"] * 365 / 1e6,
                     "trips_day": d["rail"], "trips_year": d["rail"] * 365, "air_day": d["air"], "flights_day": d["flights"],
                     "wider": intercity_wider(d["vkm"], d["pkm"]),
@@ -468,18 +512,24 @@ def uplift(pr):
     return sum(growth_at(pr, y0 + t - 1) / 1.03 ** t for t in range(1, 51)) / PV_FACTOR   # as PV_FACTOR, end of year
 
 
+def opex_at(pr, travel):
+    """A project's operating cost a year with travel at `travel` times its base year's: the trains (or buses) of
+    its timetable, plus the extra ones its riders need (high-speed rail), which grow with them."""
+    return pr["opex"] + pr.get("opex_riders", 0.0) * travel
+
+
 def ratio(pr):
     """Benefit-cost ratio over the 50 years from opening at 3%: all benefits (travellers' gain, wider
     benefits, agglomeration, plus any operating surplus) over capital plus the operating deficit
     (operating cost minus fares), benefits and fares growing with travel (uplift), operating cost
-    flat. Land-tax bonds change who pays, not the ratio."""
+    flat but for the extra trains riders need (opex_at). Capital carries interest until opening (interest). Land-tax bonds change who pays, not the ratio."""
     u = uplift(pr)
     pr["uplift"] = u
-    margin = pr["fares"] * u - pr["opex"]
+    margin = pr["fares"] * u - opex_at(pr, u)
     pr["all_benefit"] = pr["benefit"] + pr.get("wider", 0.0) + pr.get("agglom", 0.0)
-    pr["net"] = pr["all_benefit"] + pr["fares"] - pr["opex"]
+    pr["net"] = pr["all_benefit"] + pr["fares"] - opex_at(pr, 1.0)
     pv_benefit = (pr["all_benefit"] * u + max(margin, 0.0)) * PV_FACTOR
-    pv_cost = pr["capital"] + max(-margin, 0.0) * PV_FACTOR
+    pv_cost = pr["capital"] * interest(pr["build"]) + max(-margin, 0.0) * PV_FACTOR
     pr["bcr"] = pv_benefit / pv_cost if pv_cost > 0 else 0.0
     pr["bcr_users"] = (pr["benefit"] * u + max(margin, 0.0)) * PV_FACTOR / pv_cost if pv_cost > 0 else 0.0
     return pr["bcr"]
@@ -491,6 +541,7 @@ def settle(projects, plan_fn, rounds=6):
     the last (built, spend)."""
     for p in projects:
         p["value_year"] = None
+        set_price(p)
     for _ in range(rounds):
         built, spend = plan_fn(projects)
         years = {p["id"]: p.get("open") or YEARS[-1] for p in projects}
@@ -498,6 +549,7 @@ def settle(projects, plan_fn, rounds=6):
             break
         for p in projects:
             p["value_year"] = years[p["id"]]
+            set_price(p)
     for p in projects:
         ratio(p)
     return built, spend
@@ -655,7 +707,7 @@ def yearly(projects, spend, pop, dfw):
                      "benefit": sum(p["benefit"] * f[p["id"]] for p in open_) + d["benefit"],
                      "wider": sum((p.get("wider", 0) + p.get("agglom", 0)) * f[p["id"]] for p in open_) + d["wider"],
                      "flights_day": sum(p.get("flights_day", 0) * f[p["id"]] for p in open_),
-                     "opex": sum(p["opex"] for p in open_) + d["opex"],
+                     "opex": sum(opex_at(p, f[p["id"]]) for p in open_) + d["opex"],
                      "fares": sum(p["fares"] * f[p["id"]] for p in open_) + d["fares"]})
     return rows
 
@@ -674,9 +726,9 @@ def ratio_at(pr, cost=1.0, riders=1.0):
     """A project's ratio with its capital times `cost` and its riders (benefits and fares) times
     `riders`, valued as ratio() from the same year."""
     u = pr.get("uplift") or uplift(pr)
-    margin = pr["fares"] * u * riders - pr["opex"]
+    margin = pr["fares"] * u * riders - opex_at(pr, u * riders)
     ben = (pr["benefit"] + pr.get("wider", 0.0) + pr.get("agglom", 0.0)) * u * riders
-    cost_pv = pr["capital"] * cost + max(-margin, 0.0) * PV_FACTOR
+    cost_pv = pr["capital"] * interest(pr["build"]) * cost + max(-margin, 0.0) * PV_FACTOR
     return (ben + max(margin, 0.0)) * PV_FACTOR / cost_pv if cost_pv > 0 else 0.0
 
 
@@ -745,7 +797,7 @@ def program_stream(projects, pop, rounds=4):
         surplus = deficit = 0.0
         for p in projects:
             if p.get("open") and p["open"] <= y and p["layer"] == "hsr":
-                margin = p["fares"] * growth_at(p, y) - p["opex"]
+                margin = p["fares"] * growth_at(p, y) - opex_at(p, growth_at(p, y))
                 if p.get("connectivity"):
                     deficit += max(-margin, 0.0)
                 elif finance.TRIANGLE_SURPLUS:
@@ -832,6 +884,7 @@ def main():
 
 P90_COST = math.exp(1.2816 * 0.26)   # a P90 cost overrun at RISK_SIGMA["cost"]
 OPT_ITERS, OPT_SEED = 4000, 7
+FIRST_RATIO = 0.5    # projects returning at least this much of their cost are built before weaker ones
 ADOPT_ORDER = True   # best ratio first's projects in the search's order (study/third_session.md, item 3)
 
 
@@ -840,6 +893,12 @@ def pv_net(projects, spend, pop, dfw):
     operating cost) of everything open, 2025-2100: what a schedule buys with the same budget."""
     rows = yearly(projects, spend, pop, dfw)
     return sum((r["benefit"] + r["wider"] + r["fares"] - r["opex"]) / 1.03 ** (r["year"] - YEARS[0]) for r in rows)
+
+
+def pv_outside(projects):
+    """Present value in 2025 at 3% of what neighbouring states and Mexico pay to build their track."""
+    return sum(p.get("outside", 0.0) / p["build"] / 1.03 ** (p["start"] + k - YEARS[0])
+               for p in projects if p.get("open") and p.get("outside") for k in range(p["build"]))
 
 
 def topo_order(ids, by):
@@ -876,9 +935,13 @@ def schedule_in_order(projects, budget, order):
 def optimize_order(projects, budget, pop, dfw, iters=OPT_ITERS, seed=OPT_SEED, log=print):
     """Local search over the build order (study/hsr_buildout.md, Phase 2, the mathematician's scheduling
     task): start from best ratio first and try swapping two projects or moving one earlier, keeping a
-    change when the present value of net benefits rises. The budget, the dependencies (a project whose
-    trunk hasn't opened is skipped) and each project's values are the plan's. Returns (order, the
-    greedy value, the optimized value)."""
+    change when the present value of net benefits rises. The neighbours' share of the track counts against
+    it, though it isn't Texas's money: left out, Houston - New Orleans looked nearly free and opened second,
+    at a ratio of 0.20. The budget, the dependencies (a project whose
+    trunk hasn't opened is skipped) and each project's values are the plan's. Last, every project that
+    returns at least FIRST_RATIO of its cost goes ahead of every weaker one, bar the weaker ones it builds on:
+    the free search left good Houston lines until the 2080s behind rail returning a tenth of its cost, for 1.2%
+    more value. Returns (order, the greedy value, the final order's value)."""
     import random
     rnd = random.Random(seed)
     ps = copy.deepcopy(projects)
@@ -896,7 +959,7 @@ def optimize_order(projects, budget, pop, dfw, iters=OPT_ITERS, seed=OPT_SEED, l
 
     def value(o):   # each order scheduled from a clean slate, dependencies first (no stale opening years)
         _, spend = schedule_in_order(ps, budget, o)
-        return pv_net(ps, spend, pop, dfw)
+        return pv_net(ps, spend, pop, dfw) - pv_outside(ps)
     best = base = value(order)
     n = len(order)
     for it in range(iters):
@@ -912,6 +975,8 @@ def optimize_order(projects, budget, pop, dfw, iters=OPT_ITERS, seed=OPT_SEED, l
         v = value(o)
         if v > best + 1e-6:
             best, order = v, o
+    order = topo_order(sorted(order, key=lambda i: by[i]["bcr"] < FIRST_RATIO), by)
+    best = value(order)
     if log:
         log(f"  optimized order: PV net benefits {base / 1000:,.1f}B -> {best / 1000:,.1f}B")
     return order, base, best
@@ -998,7 +1063,8 @@ def optimizer_section(runs, budget, pop, dfw):
              if (greedy[p["id"]] or 2101) != (p.get("open") or 2101)]
     L = ["## Is best ratio first good enough?", "",
          f"A local search over the build order ({OPT_ITERS:,} tries, swapping projects or moving one earlier, keeping a "
-         "change only if the present value of net benefits 2025-2100 rises; same budget, same values, trunks before "
+         "change only if the present value of net benefits 2025-2100, less what neighbouring states pay for their track, "
+         "rises. Projects that return at least half their cost then go ahead of the weaker ones; same budget, same values, trunks before "
          f"branches) raises that value from {money(base)} to {money(best)}, **{(best / base - 1):+.1%}**. Best ratio "
          "first ranks each project by its own ratio; the search also weighs when the money is free and how long each "
          "project takes to build. Biggest moves:", "",
@@ -1257,7 +1323,7 @@ def write(runs, pop, dfw, plan, budget, dfw_tax_year):
         cap = sum(p["capital"] for p in bs)
         ben = sum(p["benefit"] * p.get("uplift", 1.0) for p in bs)   # valued from each one's opening year
         wid = sum((p.get("wider", 0) + p.get("agglom", 0)) * p.get("uplift", 1.0) for p in bs)
-        mg = sum(p["fares"] * p.get("uplift", 1.0) - p["opex"] for p in bs)
+        mg = sum(p["fares"] * p.get("uplift", 1.0) - opex_at(p, p.get("uplift", 1.0)) for p in bs)
         cost = cap + max(-mg, 0) * PV_FACTOR
         r_u = (ben + max(mg, 0)) * PV_FACTOR / cost if cap else 0
         r_a = (ben + wid + max(mg, 0)) * PV_FACTOR / cost if cap else 0
@@ -1270,12 +1336,13 @@ def write(runs, pop, dfw, plan, budget, dfw_tax_year):
              f"{money(y100['wider'])} | {money(y100['fares'] - y100['opex'])} | | | |")
     last = rows[-1]
     cap_all = sum(p["capital"] for p in built)
-    draw = sum(p["capital"] - p.get("bond", 0) for p in built)
+    outside = sum(p.get("outside", 0.0) for p in built)   # neighbouring states' and Mexico's track, theirs to pay
+    draw = cap_all - sum(p.get("bond", 0.0) for p in built) - outside
     L += ["", "Gains and costs a year in this table are a snapshot of each project at 2050 travel (with each metro's own "
           "growth and station-area land use; DFW's at 2100), a reporting convention like a dollar year. The ratios value "
           "each project over its own 50 years from opening, with its own travel growth (intercity projects modelled at "
           "2030, 2050, 2075 and 2100 travel). ", "",
-          f"**By 2100, statewide:** outside DFW {money(cap_all)} built ({money(cap_all - draw)} of it paid by land-tax bonds) of "
+          f"**By 2100, statewide:** outside DFW {money(cap_all)} built ({money(cap_all - draw - outside)} of it paid by land-tax bonds, {money(outside)} by neighbouring states and Mexico) of "
           f"{money(avail)} available, {money(avail - draw)} unspent; {last['urban_trips_day'] + last['dfw_trips_day']:,.0f} new "
           f"daily metro transit trips ({last['dfw_trips_day']:,.0f} in DFW), {last['intercity_trips_year'] / 1e6:.0f}M intercity "
           f"rail trips a year, about {last['flights_day']:.0f} fewer flights a day, {money(last['benefit'])} a year of "
@@ -1404,9 +1471,11 @@ def write(runs, pop, dfw, plan, budget, dfw_tax_year):
           "2026, 2050 and 2100 (study/urban_metros.md), which open every line from 2026: a line opened late is credited "
           "with station areas that have had decades to develop, so late lines' riders are on the high side. DFW's "
           "numbers are its own model's, on its own growth path.",
-          "- An urban line's riders are its share of its metro's total, by the full model's value of it (the mean of what "
-          "the network loses without it and what it adds alone). Lines that work as a network share the credit, so fewer "
-          "of them reach a ratio of 1 on their own than when the sketch's single-line trips split the total.",
+          "- An urban line's riders are the ones it adds to the lines opened before it (`study/metro_values.py`), and its cost is "
+          "the track they didn't build. A metro's first lines carry the shared trunk's cost, and later ones ride on it.",
+          "- The metros' networks were drawn on a faster growth trend than the one used here (`study/review.md`). Their lines were "
+          "revalued on the new one, not redrawn.",
+          f"- Capital carries {CAPITAL_RATE:.0%} interest until a project opens, in the ratio only: the budget counts what is spent.",
           "- Operating cost is outside the capital budget, as in DFW Transit; the deficits are in the ratio, but no budget pays "
           "them yet.", ""]
     L += optimizer_section(runs, budget, pop, dfw)
@@ -1432,6 +1501,7 @@ def write(runs, pop, dfw, plan, budget, dfw_tax_year):
             "urban_traj": {p["metro"]: {str(y): round(p["traj"][y], 3) for y in range(2030, 2101, 5)} | {"2026": round(p["traj"][2026], 3)}
                            for p in projects if p["layer"] == "urban" and p.get("traj")},
             "yearly": [rnd(r, 1) for r in rows],
+            "order_gain_busd": [round(v / 1000, 1) for v in runs["optimized"][1:3]],   # best ratio first's order, the search's
             "levers": runs.get("levers"),
             "lever_names": [k for k, _ in LEVERS],
             "connectivity": finance.CONNECTIVITY,

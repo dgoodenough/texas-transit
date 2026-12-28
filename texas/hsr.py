@@ -310,11 +310,23 @@ def services_for(corridor_ids):
     return out
 
 
-def pattern_opex_musd(corridor_ids):
+TRAIN_SEATS, TRAIN_LOAD = 400, 0.70   # seats a train, and how full it runs on average over the day
+
+
+def pattern_opex_musd(corridor_ids, link_riders=None):
     """Operating cost a year ($M) of a built network run as services_for(): every pattern's trains both
-    ways over the service day at OPEX_PER_TRAIN_KM, plus MAINTENANCE_PER_KM of its track."""
+    ways over the service day at OPEX_PER_TRAIN_KM, plus MAINTENANCE_PER_KM of its track. With
+    `link_riders` ({(station, station) sorted: riders a day, both ways}) a link also runs the extra
+    trains its riders need beyond the timetable's, at TRAIN_SEATS seats and TRAIN_LOAD full: the
+    timetable alone would leave them without seats (study/review.md, item 1)."""
     train_km = 0.0
+    trains_on = {}
     for chain, h in services_for(corridor_ids):
-        trains = SERVICE_HOURS * 60 / h
-        train_km += 2 * trains * sum(link_km(a, b) for a, b in zip(chain, chain[1:]))
+        trains = 2 * SERVICE_HOURS * 60 / h
+        for a, b in zip(chain, chain[1:]):
+            train_km += trains * link_km(a, b)
+            key = tuple(sorted((a, b)))
+            trains_on[key] = trains_on.get(key, 0.0) + trains
+    for key, riders in (link_riders or {}).items():
+        train_km += max(0.0, riders / (TRAIN_SEATS * TRAIN_LOAD) - trains_on.get(key, 0.0)) * link_km(*key)
     return train_km * 365 * OPEX_PER_TRAIN_KM / 1e6 + track_km(corridor_ids) * MAINTENANCE_PER_KM

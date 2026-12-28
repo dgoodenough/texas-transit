@@ -1,0 +1,3 @@
+cand_id,line_id,name,order,meets_open,meets_any,trips_alone,trips_added,trips_last,capital_added_musd,opex_musd_yr,added_per_musd
+R001,G01,Villa Maria BRT,1,0,1,11225,11225,1849,313.1,8.8,22.95
+R003,G02,Villa Maria-Wellborn BRT,2,1,1,15268,5892,5892,649.8,19.0,5.72

@@ -89,9 +89,19 @@ def _market_zone(city, zones):
     return None
 
 
+def _far_share(za, zb, min_km):
+    """Share of two zones' people pairs whose counties are at least min_km apart: the part of a pair's
+    trips RailNetwork.odds lets rail compete for."""
+    pa, pb = za["parts"] or [(za["at"], 1)], zb["parts"] or [(zb["at"], 1)]
+    na, nb = sum(n for _, n in pa) or 1, sum(n for _, n in pb) or 1
+    return sum(x / na * y / nb for at_a, x in pa for at_b, y in pb if km(at_a, at_b) >= min_km)
+
+
 def base_trips(zones, p, flows=os.path.join(ROOT, "data", "flows")):
     """{(zone a, zone b) sorted: {km, car, air, work_share, air_fare}}: today's daily person-trips
-    in both directions."""
+    in both directions. Car trips are scaled so that the ones rail competes for (between counties at
+    least min_km apart, by people) are no more than the pair's trips the survey found to be 50 miles or
+    longer: between neighbours most are short (study/review.md, item 1)."""
     acc = defaultdict(lambda: defaultdict(float))
     with open(os.path.join(flows, "nhts_od_2022_texas.csv"), encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -99,7 +109,7 @@ def base_trips(zones, p, flows=os.path.join(ROOT, "data", "flows")):
             if a == b or a not in zones or b not in zones:
                 continue
             d = acc[tuple(sorted((a, b)))]
-            for k in ("annual_total_trips", "mode_air", "mode_vehicle", "purpose_work"):
+            for k in ("annual_total_trips", "mode_air", "mode_vehicle", "purpose_work", "vehicle_50mi"):
                 d[k] += float(r[k] or 0)
     # air from the ticket sample where its market maps onto the pair (both directions)
     tickets = defaultdict(lambda: [0.0, 0.0])
@@ -118,6 +128,10 @@ def base_trips(zones, p, flows=os.path.join(ROOT, "data", "flows")):
         if dist < p["min_km"] or total <= 0:
             continue
         car = d["mode_vehicle"] / 365
+        if p.get("long_trips_only", True) and d["mode_vehicle"] > 0:
+            far = _far_share(zones[pair[0]], zones[pair[1]], p["min_km"])
+            if far > 0:
+                car *= min(1.0, d["vehicle_50mi"] / d["mode_vehicle"] / far)
         air = d["mode_air"] / 365
         fare = None
         if pair in tickets and tickets[pair][0] > 0:
@@ -452,6 +466,25 @@ def run(base, zones, p, network=None, growth=None, year=None):
         res["new"]["induced"] = res["new"]["rail"] * svc.get("induced_share", 0.0)
         out[pair] = res
     return out
+
+
+def link_riders(res, zones, network, min_km):
+    """{(station, station) sorted: riders a day, both ways} on each link, from run()'s results: a pair's
+    rail trips spread over its county pairs at least min_km apart (by people), each along its fastest route."""
+    out, routes = defaultdict(float), {}
+    for (za, zb), r in res.items():
+        n = r["new"]["rail"] + r["new"]["induced"]
+        if n <= 0:
+            continue
+        ends = [(wa * wb, sa, sb) for at_a, wa, sa, _ in network._ends(zones[za]) for at_b, wb, sb, _ in network._ends(zones[zb])
+                if sa and sb and sa != sb and km(at_a, at_b) >= min_km and sb in network._paths_from(sa)]
+        total = sum(w for w, _, _ in ends)
+        for w, a, b in ends:
+            if (a, b) not in routes:
+                routes[(a, b)] = [tuple(sorted(x)) for x in zip(network.route(a, b), network.route(a, b)[1:])]
+            for link in routes[(a, b)]:
+                out[link] += n * w / total
+    return dict(out)
 
 
 def flights_per_day(air_trips, p):

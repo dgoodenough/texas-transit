@@ -172,6 +172,55 @@ def record(T):
     return "\n".join(L)
 
 
+README = os.path.join(ROOT, "README.md")
+R_START, R_END = "<!-- results: written by study/plan_record.py -->", "<!-- /results -->"
+
+
+def readme_block(T):
+    """The README's results, from the timeline and the metros' summaries (tests/test_review.py checks they match)."""
+    P = {p["id"]: p for p in T["projects"]}
+    when, Y = T["scenarios"]["ratio"]["when"], {r["year"]: r for r in T["scenarios"]["ratio"]["yearly"]}
+    hs = sorted((p for i, p in P.items() if p["layer"] == "hsr" and i in when), key=lambda p: when[p["id"]][1])
+    all_hs = [p for p in P.values() if p["layer"] == "hsr"]
+    ub = [p for p in P.values() if p["layer"] == "urban"]
+    ub_open = [p for p in ub if p["id"] in when]
+    ps = [p for p in P.values() if p["id"] in when]
+    L = [R_START, "",
+         f"At DFW Transit's spending rate per resident, {money(T['budget_musd'])} a year to 2100 builds {len(hs)} high-speed corridors, "
+         f"{sum(p['layer'] == 'conventional' for p in ps)} conventional rail routes and {len(ub_open)} metro lines outside "
+         f"Dallas-Fort Worth. {sum(p['bcr'] >= 1 for p in ps)} of the {len(ps)} projects return more than they cost.", "",
+         "| Layer | Projects | Built by 2100 | Benefit per $1 of cost | Return $1 or more |", "|---|---|---|---|---|"]
+    for lay, name in (("urban", "Metro rail and BRT outside Dallas-Fort Worth"), ("hsr", "High-speed rail"), ("conventional", "Conventional trains")):
+        g = [p for p in ps if p["layer"] == lay]
+        cap = sum(p["capital"] for p in g)
+        L.append(f"| {name} | {len(g)} | {money(cap)} | ${sum(p['bcr'] * p['capital'] for p in g) / max(cap, 1e-9):.2f} | "
+                 f"{sum(p['bcr'] >= 1 for p in g)} |")
+    L += ["", "Best ratio first, the plan's main schedule (every figure is from the last run):", "",
+         "| | 2050 | 2100 |", "|---|---|---|",
+         "| New daily transit trips in the metros, Dallas-Fort Worth included | "
+         + " | ".join(f"{(Y[y]['urban_trips_day'] + Y[y]['dfw_trips_day']) / 1e6:.2f}M" for y in (2050, 2100)) + " |",
+         "| Intercity rail trips a year | " + " | ".join(f"{Y[y]['intercity_trips_year'] / 1e6:.1f}M" for y in (2050, 2100)) + " |",
+         "| Running cost not covered by fares, a year | " + " | ".join(money(Y[y]["opex"] - Y[y]["fares"]) for y in (2050, 2100)) + " |",
+         "", f"- **High-speed rail:** {len(hs)} of {len(all_hs)} corridors open by 2100. The first four:", "",
+         "| Corridor | Opens | Capital | Trips a year (2050 travel) | Back per dollar |", "|---|---|---|---|---|"]
+    L += [f"| {p['name']} | {when[p['id']][1]} | {money(p['capital'])} | {p['trips_year'] / 1e6:.1f}M | {p['bcr']:.2f} |" for p in hs[:4]]
+    L += ["", f"- **Metros outside Dallas-Fort Worth:** {len(ub)} lines, {len(ub_open)} of them open by 2100, "
+          f"{money(sum(p['capital'] for p in ub_open))} in the prices of the years they open.",
+          "- **Commutes by transit with every line built, 2100:** " + ", ".join(
+              f"{name} {s['future']['2100']['share']:.1%}" for name, s in
+              ((n, json.load(open(os.path.join(ROOT, "urban", "generated", m, "summary.json"), encoding="utf-8")))
+               for m, n in (("houston", "Houston"), ("san-antonio", "San Antonio"), ("austin", "Austin"), ("el-paso", "El Paso")))) + ".",
+          "", R_END]
+    return "\n".join(L)
+
+
+def write_readme(T):
+    text = open(README, encoding="utf-8").read()
+    a, b = text.index(R_START), text.index(R_END) + len(R_END)
+    with open(README, "w", encoding="utf-8") as f:
+        f.write(text[:a] + readme_block(T) + text[b:])
+
+
 def main():
     T = json.load(open(os.path.join(ROOT, "docs", "data", "timeline.json"), encoding="utf-8"))
     text = open(DOC, encoding="utf-8").read()
@@ -184,6 +233,7 @@ def main():
         text = text[:i] + rec + "\n\n" + text[i:]
     with open(DOC, "w", encoding="utf-8") as f:
         f.write(text)
+    write_readme(T)
     print(rec)
 
 

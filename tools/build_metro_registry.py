@@ -217,6 +217,21 @@ def growth(fips, trend, mid):
             "regional_jobs": {str(jy): 1.0, **{str(y): round(tot[y] / pj, 4) for y in years if y > jy}}}
 
 
+def refresh_growth():
+    """Only the metros' growth, from the current county trend (python tools/build_metro_registry.py growth):
+    everything else in urban/metros.json stays as it is."""
+    path = os.path.join(ROOT, "urban", "metros.json")
+    with open(path, encoding="utf-8") as f:
+        reg = json.load(f)
+    trend = county_trend()
+    for m in reg["metros"]:
+        m["growth"] = growth(m["county_fips"], trend, m["id"])
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(reg, f, indent=1)
+        f.write("\n")
+    print("; ".join(f"{m['id']} x{m['growth']['regional_pop']['2100']}" for m in reg["metros"]))
+
+
 def main():
     trend = county_trend()
     rows = census.read_xlsx_rows(os.path.join(RAW, "list1_2023.xlsx"))
@@ -298,5 +313,7 @@ if __name__ == "__main__":
         border_only()
     elif "--valley" in sys.argv:
         valley_only()
+    elif sys.argv[1:] == ["growth"]:
+        refresh_growth()
     else:
         main()

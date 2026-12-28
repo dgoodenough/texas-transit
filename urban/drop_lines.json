@@ -1,0 +1,18 @@
+{
+ "_doc": "Lines study/metro_values.py takes out of the generated networks, by metro and candidate, and why. --prune adds to it; lines can be added by hand.",
+ "san-antonio": {
+  "R132": "Nacogdoches BRT: every station and all its track are the Fredericksburg-O'Connor BRT's; without it the network loses 447 daily trips",
+  "R342": "the network loses 2,096 daily trips without it, 2.3 per $M of its own cost (floor 2.5)",
+  "R278": "the network loses 897 daily trips without it, 2.5 per $M of its own cost (floor 2.5)",
+  "R295": "La Cantera-Westover Hills BRT: met only the Cliffbrier-Sunset BRT, so without that line it would join nothing, for 2.9 trips per $M"
+ },
+ "rio-grande-valley": {
+  "R007": "the network loses 1,503 daily trips without it, 2.4 per $M of its own cost (floor 2.5)"
+ },
+ "odessa": {
+  "R002": "the network loses 1,348 daily trips without it, 2.4 per $M of its own cost (floor 2.5)"
+ },
+ "houston": {
+  "S807": "the network loses 1,227 daily trips without it, 2.3 per $M of its own cost (floor 2.5)"
+ }
+}
