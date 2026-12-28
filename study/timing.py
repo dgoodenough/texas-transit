@@ -1501,6 +1501,7 @@ def write(runs, pop, dfw, plan, budget, dfw_tax_year):
             "urban_traj": {p["metro"]: {str(y): round(p["traj"][y], 3) for y in range(2030, 2101, 5)} | {"2026": round(p["traj"][2026], 3)}
                            for p in projects if p["layer"] == "urban" and p.get("traj")},
             "yearly": [rnd(r, 1) for r in rows],
+            "order_gain_busd": [round(v / 1000, 1) for v in runs["optimized"][1:3]],   # best ratio first's order, the search's
             "levers": runs.get("levers"),
             "lever_names": [k for k, _ in LEVERS],
             "connectivity": finance.CONNECTIVITY,

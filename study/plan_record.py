@@ -184,7 +184,18 @@ def readme_block(T):
     all_hs = [p for p in P.values() if p["layer"] == "hsr"]
     ub = [p for p in P.values() if p["layer"] == "urban"]
     ub_open = [p for p in ub if p["id"] in when]
-    L = [R_START, "", "Best ratio first, the plan's main schedule (every figure is from the last run):", "",
+    ps = [p for p in P.values() if p["id"] in when]
+    L = [R_START, "",
+         f"At DFW Transit's spending rate per resident, {money(T['budget_musd'])} a year to 2100 builds {len(hs)} high-speed corridors, "
+         f"{sum(p['layer'] == 'conventional' for p in ps)} conventional rail routes and {len(ub_open)} metro lines outside "
+         f"Dallas-Fort Worth. {sum(p['bcr'] >= 1 for p in ps)} of the {len(ps)} projects return more than they cost.", "",
+         "| Layer | Projects | Built by 2100 | Benefit per $1 of cost | Return $1 or more |", "|---|---|---|---|---|"]
+    for lay, name in (("urban", "Metro rail and BRT outside Dallas-Fort Worth"), ("hsr", "High-speed rail"), ("conventional", "Conventional trains")):
+        g = [p for p in ps if p["layer"] == lay]
+        cap = sum(p["capital"] for p in g)
+        L.append(f"| {name} | {len(g)} | {money(cap)} | ${sum(p['bcr'] * p['capital'] for p in g) / max(cap, 1e-9):.2f} | "
+                 f"{sum(p['bcr'] >= 1 for p in g)} |")
+    L += ["", "Best ratio first, the plan's main schedule (every figure is from the last run):", "",
          "| | 2050 | 2100 |", "|---|---|---|",
          "| New daily transit trips in the metros, Dallas-Fort Worth included | "
          + " | ".join(f"{(Y[y]['urban_trips_day'] + Y[y]['dfw_trips_day']) / 1e6:.2f}M" for y in (2050, 2100)) + " |",

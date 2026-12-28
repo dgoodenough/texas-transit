@@ -65,6 +65,9 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 @media (max-width:560px){dl.terms{grid-template-columns:1fr;gap:2px}dl.terms dd{margin-bottom:10px}}
 a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 </style>
+<!-- GoatCounter: pageview counts only, no cookies and no cross-site identifiers. -->
+<script data-goatcounter="https://dgoodenough.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -186,10 +189,14 @@ Promise.all([fetch("data/timeline.json").then(r => r.json()), fetch("data/interc
   const lead = IC.examples.filter(r => r.ratio_2050 && !r.ratio_2050[1]).sort((a, b) => b.ratio_2050[3] - a.ratio_2050[3])[0];
   if (lead) document.getElementById("h-between").textContent = `${lead.from} to ${lead.to} in ${hm(lead.ratio_2050[0]).replace(/ 0/, " ")}${lead.ratio_2050[0] >= 60 ? " min" : ""} by 2050`;
   const cell = v => v ? `${hm(v[0])}${v[1] ? ` <span class="note">(${v[1]} change${v[1] > 1 ? "s" : ""})</span>` : ""}` : `<span class="note">not yet</span>`;
+  const fare = r => {   // both years' when the route, and so the fare, changes
+    const a = r.ratio_2050 && r.ratio_2050[2], b = r.ratio_2100 && r.ratio_2100[2];
+    return a && b && a !== b ? `$${a}, then $${b}` : "$" + (b || a);
+  };
   tb.innerHTML = IC.examples.map(r => {
     const any = r.ratio_2100 || r.ratio_2050;
     return `<tr><td>${r.from} – ${r.to}</td><td>${cell(r.ratio_2050)}</td><td>${cell(r.ratio_2100)}</td>`
-      + `<td>${any ? hm(any[3]) : ""}</td><td>${any ? "$" + any[2] : ""}</td></tr>`;
+      + `<td>${any ? hm(any[3]) : ""}</td><td>${any ? fare(r) : ""}</td></tr>`;
   }).join("");
   // metros
   const byM = {};

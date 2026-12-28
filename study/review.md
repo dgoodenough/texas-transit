@@ -1,11 +1,43 @@
 # Review of the Texas plan, December 2026
 
 What was read: the intercity model, high-speed corridors, finance and timing code, the metro networks,
-and all three statewide pages plus the metro maps (desktop and phone). Nothing in the plan or the site was changed.
-The 54 tests pass and no page threw a script error.
+and all three statewide pages plus the metro maps (desktop and phone). The findings below describe the plan as it was then;
+the next section says what was changed since.
 
 **In short:** Dallas-Houston, Houston-San Antonio and I-35 are still the best intercity lines, but they return less than published. Four
 optimistic choices add up: together they take the high-speed programme from 0.58 back per dollar to 0.35.
+
+## What was done about it
+
+| | Before | After |
+|---|---|---|
+| High-speed programme, back per dollar | $0.57 | **$0.33** |
+| Dallas-Houston | 1.06 | **0.68** |
+| Intercity trips a year, 2100 | 106M | **71M** |
+| Metro lines outside DFW | 80 lines, $159B | **73 lines, $110B** |
+| New daily metro trips, 2100, DFW included | 4.9M | **4.0M** |
+| Projects that return what they cost | 17 of 103 | **9 of 96** |
+
+"Before" is the published plan. DFW's own part changed too (its review is in the DFW Transit repository).
+
+1. **High-speed returns:** all four changes are in: only trips of 50 miles or more count, growth adds up to the Census projection, trains are
+   added where seats run out, and building carries interest. No high-speed line now returns what it costs. Dallas-Houston, Houston-San Antonio
+   and both halves of I-35 return 0.63 to 0.68; the rest 0.33 or less.
+2. **Shared track:** each metro line is charged only for track that isn't built yet (`study/metro_values.py`), and credited only with the riders it adds.
+3. **Unconnected first lines:** in the four big metros, one line still opens well before it meets another: El Paso's Mesa BRT, 2027, alone until 2045 (was
+   2063). Three outer lines never meet one: Houston's Cypress Line and Pasadena-Seabrook BRT, San Antonio's Schertz-New Braunfels BRT.
+4. **Duplicates:** seven weak lines are out, four of them in San Antonio (`urban/drop_lines.json`), including Nacogdoches BRT. The rest were revalued, not redrawn.
+5. **Feeder buses:** charged by the hours they run, as in DFW.
+6. **Build order:** the search used to open the Gulf Coast line second, partly because other states pay for some of it. It now leaves out what they pay, and
+   projects returning at least half their cost go first. The Triangle opens 2033 to 2047; the Gulf Coast in 2092.
+   Against plain best ratio first the search is worth 12% more, and still ahead with costs up 45% and riders down 30% (re-run on this plan; the other tests in
+   `study/session3_tests.md` were not re-run and quote the earlier one).
+
+Of the pages: headline trip times and the numbers in the notes now come from the data, both pages give the same cost for a metro, trips on the statewide map
+stay in the link, lines are named for the places they serve, controls are larger, DFW's 2M target is off the other metros' charts, and a test checks that the
+README quotes the last run.
+
+**Not done:** the metro networks were drawn on the old, faster growth and have not been redrawn.
 
 ## What to fix, most important first
 

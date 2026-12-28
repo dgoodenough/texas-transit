@@ -3,7 +3,8 @@
  "san-antonio": {
   "R132": "Nacogdoches BRT: every station and all its track are the Fredericksburg-O'Connor BRT's; without it the network loses 447 daily trips",
   "R342": "the network loses 2,096 daily trips without it, 2.3 per $M of its own cost (floor 2.5)",
-  "R278": "the network loses 897 daily trips without it, 2.5 per $M of its own cost (floor 2.5)"
+  "R278": "the network loses 897 daily trips without it, 2.5 per $M of its own cost (floor 2.5)",
+  "R295": "La Cantera-Westover Hills BRT: met only the Cliffbrier-Sunset BRT, so without that line it would join nothing, for 2.9 trips per $M"
  },
  "rio-grande-valley": {
   "R007": "the network loses 1,503 daily trips without it, 2.4 per $M of its own cost (floor 2.5)"
