@@ -41,7 +41,7 @@ def metro_connections(stations):
             sid, nm, la, lo = min(sts, key=lambda s: km((lat, lon), (s[2], s[3])))
             d = km((lat, lon), (la, lo))
             if d <= LOCAL_KM and (name not in out or d < out[name]["km"]):
-                out[name] = {"page": f"metros/{mid}.html", "metro": reg[mid]["name"].split(",")[0].split("(")[0].split("-")[0].strip(),
+                out[name] = {"page": f"metros/{mid}{'-best' if case.BEST else ''}.html", "metro": reg[mid]["name"].split(",")[0].split("(")[0].split("-")[0].strip(),
                              "station": sid, "name": nm, "km": round(d, 2)}
     dfw = "https://dgoodenough.github.io/dfw-transit/map.html"
     for name in ("Dallas", "Fort Worth", "Denton"):
