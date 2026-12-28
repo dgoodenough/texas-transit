@@ -179,6 +179,7 @@ The best case (the site's Growth switch) is a second run on the unscaled county 
 
 ```
 python study/metro_values.py --best          # only if a metro's lines, growth or costs changed
+TEXAS_GROWTH=best python tools/build_dfw.py  # only if DFW's plan changed
 TEXAS_GROWTH=best python study/timing.py
 TEXAS_GROWTH=best python tools/build_metro_pages.py
 TEXAS_GROWTH=best python tools/build_trip_planner.py

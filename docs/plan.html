@@ -481,7 +481,7 @@ Promise.all([fetch("data/map.json").then(r => r.json()), fetch(growthData("timel
     const m = M.metros.find(x => x.id === id);
     chips.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
     document.getElementById("mname").textContent = m.name;
-    const ml = document.getElementById("mlink"), pg = m.dfw ? "https://dgoodenough.github.io/dfw-transit/map.html" : m.page && keepGrowth(m.page);
+    const ml = document.getElementById("mlink"), pg = m.dfw ? keepGrowth("https://dgoodenough.github.io/dfw-transit/map.html") : m.page && keepGrowth(m.page);
     ml.hidden = !pg;
     if (pg) ml.innerHTML = `<a href="${pg}">Open ${m.dfw ? "DFW Transit" : m.name.split(/[-(]/)[0].trim()}'s full map →</a> <span class="note">stations, trip planner, diagram</span>`;
     if (!cacheM[id]) cacheM[id] = await fetch(`data/metros/${id}.json`).then(r => r.json());

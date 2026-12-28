@@ -64,8 +64,9 @@ def main():
          "seats run out, and construction carries interest. Those were mistakes, so undoing them would not be optimism.",
          "- **The lines are the same,** at the same cost in today's prices and in the same order within each metro. The networks were drawn for this faster growth in the first place. The statewide "
          "order is searched again, so opening years move, and with them the prices the lines are built at.",
-         "- **Dallas-Fort Worth doesn't change.** It runs DFW Transit's plan, which has its own growth.",
-         "- **The five metro map pages** have the same switch: the best case's are evaluated on that metro's own trend, with the best case's opening years.", "",
+         "- **Dallas-Fort Worth** runs DFW Transit's plan, with the same lines and opening years. That plan already assumes faster growth than the expected case; its "
+         "best case keeps that path to 2060 and follows the counties' trends once they pass it.",
+         "- **The metro maps,** Dallas-Fort Worth's included, have the same switch: the best case's are evaluated on that metro's own growth, with the best case's opening years.", "",
          "## High-speed lines", "",
          "| Line | Back per dollar: expected | Best case | Opens: expected | Best case |", "|---|---|---|---|---|"]
     L += [f"| {p['name']} | {ra[p['id']]:.2f} | {rb[p['id']]:.2f} | {year(wa, p['id'])} | {year(wb, p['id'])} |" for p in hs]
