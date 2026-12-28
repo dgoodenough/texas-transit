@@ -84,6 +84,17 @@ class LineTests(unittest.TestCase):
         self.assertFalse([c for m, d in book.items() for c in d if f"{m}:{c}" in ids])
 
 
+class OrderTests(unittest.TestCase):
+    def test_weak_projects_wait_for_the_strong_ones(self):
+        # the Gulf Coast line, a fifth of its cost back, was second to open: neighbours paid for most of it
+        with open(os.path.join(ROOT, "docs", "data", "timeline.json"), encoding="utf-8") as f:
+            hsr = [p for p in json.load(f)["projects"] if p["layer"] == "hsr" and p.get("open")]
+        strong = [p["open"] for p in hsr if p["bcr"] >= 0.5]
+        weak = {p["id"]: p["open"] for p in hsr if p["bcr"] < 0.5}
+        self.assertTrue(strong and weak)
+        self.assertEqual({k: v for k, v in weak.items() if v < max(strong)}, {})
+
+
 class ReadmeTests(unittest.TestCase):
     def test_readme_quotes_the_last_run(self):
         import plan_record

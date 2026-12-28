@@ -884,6 +884,7 @@ def main():
 
 P90_COST = math.exp(1.2816 * 0.26)   # a P90 cost overrun at RISK_SIGMA["cost"]
 OPT_ITERS, OPT_SEED = 4000, 7
+FIRST_RATIO = 0.5    # projects returning at least this much of their cost are built before weaker ones
 ADOPT_ORDER = True   # best ratio first's projects in the search's order (study/third_session.md, item 3)
 
 
@@ -892,6 +893,12 @@ def pv_net(projects, spend, pop, dfw):
     operating cost) of everything open, 2025-2100: what a schedule buys with the same budget."""
     rows = yearly(projects, spend, pop, dfw)
     return sum((r["benefit"] + r["wider"] + r["fares"] - r["opex"]) / 1.03 ** (r["year"] - YEARS[0]) for r in rows)
+
+
+def pv_outside(projects):
+    """Present value in 2025 at 3% of what neighbouring states and Mexico pay to build their track."""
+    return sum(p.get("outside", 0.0) / p["build"] / 1.03 ** (p["start"] + k - YEARS[0])
+               for p in projects if p.get("open") and p.get("outside") for k in range(p["build"]))
 
 
 def topo_order(ids, by):
@@ -928,9 +935,13 @@ def schedule_in_order(projects, budget, order):
 def optimize_order(projects, budget, pop, dfw, iters=OPT_ITERS, seed=OPT_SEED, log=print):
     """Local search over the build order (study/hsr_buildout.md, Phase 2, the mathematician's scheduling
     task): start from best ratio first and try swapping two projects or moving one earlier, keeping a
-    change when the present value of net benefits rises. The budget, the dependencies (a project whose
-    trunk hasn't opened is skipped) and each project's values are the plan's. Returns (order, the
-    greedy value, the optimized value)."""
+    change when the present value of net benefits rises. The neighbours' share of the track counts against
+    it, though it isn't Texas's money: left out, Houston - New Orleans looked nearly free and opened second,
+    at a ratio of 0.20. The budget, the dependencies (a project whose
+    trunk hasn't opened is skipped) and each project's values are the plan's. Last, every project that
+    returns at least FIRST_RATIO of its cost goes ahead of every weaker one, bar the weaker ones it builds on:
+    the free search left good Houston lines until the 2080s behind rail returning a tenth of its cost, for 1.2%
+    more value. Returns (order, the greedy value, the final order's value)."""
     import random
     rnd = random.Random(seed)
     ps = copy.deepcopy(projects)
@@ -948,7 +959,7 @@ def optimize_order(projects, budget, pop, dfw, iters=OPT_ITERS, seed=OPT_SEED, l
 
     def value(o):   # each order scheduled from a clean slate, dependencies first (no stale opening years)
         _, spend = schedule_in_order(ps, budget, o)
-        return pv_net(ps, spend, pop, dfw)
+        return pv_net(ps, spend, pop, dfw) - pv_outside(ps)
     best = base = value(order)
     n = len(order)
     for it in range(iters):
@@ -964,6 +975,8 @@ def optimize_order(projects, budget, pop, dfw, iters=OPT_ITERS, seed=OPT_SEED, l
         v = value(o)
         if v > best + 1e-6:
             best, order = v, o
+    order = topo_order(sorted(order, key=lambda i: by[i]["bcr"] < FIRST_RATIO), by)
+    best = value(order)
     if log:
         log(f"  optimized order: PV net benefits {base / 1000:,.1f}B -> {best / 1000:,.1f}B")
     return order, base, best
@@ -1050,7 +1063,8 @@ def optimizer_section(runs, budget, pop, dfw):
              if (greedy[p["id"]] or 2101) != (p.get("open") or 2101)]
     L = ["## Is best ratio first good enough?", "",
          f"A local search over the build order ({OPT_ITERS:,} tries, swapping projects or moving one earlier, keeping a "
-         "change only if the present value of net benefits 2025-2100 rises; same budget, same values, trunks before "
+         "change only if the present value of net benefits 2025-2100, less what neighbouring states pay for their track, "
+         "rises. Projects that return at least half their cost then go ahead of the weaker ones; same budget, same values, trunks before "
          f"branches) raises that value from {money(base)} to {money(best)}, **{(best / base - 1):+.1%}**. Best ratio "
          "first ranks each project by its own ratio; the search also weighs when the money is free and how long each "
          "project takes to build. Biggest moves:", "",
