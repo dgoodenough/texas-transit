@@ -513,32 +513,32 @@ line,m2060_433,433 Silver Line,Silver Line,#000000,today's line
 line,m2060_700,700 METRORAIL RED LINE,METRORail Red Line,#EF0000,today's line
 line,m2060_800,800 METRORAIL GREEN LINE,METRORail Green Line,#3E7E00,today's line
 line,m2060_900,900 METRORAIL PURPLE LINE,METRORail Purple Line,#40007E,today's line
-line,G01,Ambassador / Post Oak - Durban Drive BRT,Gessner-San Felipe BRT,#8e24aa,"BRT: 52% on Gessner, 29% on San Felipe"
-line,G02,Barryknoll / Memorial City - Bellfort / Barrington Place BRT,Gessner-Sam Houston BRT,#00897b,"BRT: 27% on Gessner, 20% on Sam Houston"
-line,G03,Bob White / Bellfort - Austin / Grants Lake BRT,Lexington-Airport BRT,#3949ab,"BRT: 24% on Lexington, 23% on Airport"
-line,G04,Barryknoll / Memorial City - University of Houston BRT,Barryknoll-Fertitta Center BRT,#c0ca33,"BRT: no street carries most of it, so its two ends"
+line,G01,Ambassador / Post Oak - Durban Drive BRT,Uptown–Spring Branch BRT,#8e24aa,hand fix
+line,G02,Barryknoll / Memorial City - Bellfort / Barrington Place BRT,Memorial City–Meadows Place BRT,#00897b,hand fix
+line,G03,Bob White / Bellfort - Austin / Grants Lake BRT,Westbury–First Colony BRT,#3949ab,hand fix
+line,G04,Barryknoll / Memorial City - University of Houston BRT,Memorial City–Third Ward BRT,#c0ca33,hand fix
 line,G05,Dairy Ashford / Spirit - University of Houston Metro,Blue Line,#1565c0,rail: the next colour
-line,G06,Cali / Peakwood - Forest Heights / Royal Gardens BRT,Cypress Creek-Fallbrook BRT,#e64a19,"BRT: 49% on Cypress Creek, 10% on Fallbrook"
-line,G07,Club Creek / Woodfair - Crabb River Road BRT,Southwest Freeway-Lexington BRT,#546e7a,"BRT: 25% on Southwest Freeway, 21% on Lexington"
-line,G08,Tidwell / Hollister - Louetta Road BRT,Jones-Gessner BRT,#0277bd,"BRT: 35% on Jones, 16% on Gessner"
-line,G09,Cali / Peakwood - Cassowary Drive BRT,Grogans Mill-Holzwarth BRT,#558b2f,"BRT: 28% on Grogans Mill, 19% on Holzwarth"
+line,G06,Cali / Peakwood - Forest Heights / Royal Gardens BRT,Cypress Creek BRT,#e64a19,hand fix
+line,G07,Club Creek / Woodfair - Crabb River Road BRT,Westwood–Sugar Land BRT,#546e7a,hand fix
+line,G08,Tidwell / Hollister - Louetta Road BRT,Northwest Crossing–Louetta BRT,#0277bd,hand fix
+line,G09,Cali / Peakwood - Cassowary Drive BRT,Spring–The Woodlands BRT,#558b2f,hand fix
 line,G10,Edloe / Richmond - Eagle Springs / Timber Forest Rail,Atascocita Line,#4e342e,"regional rail: its outer end, Atascocita"
 line,G11,Texas Medical Center - Northpark Drive Rail,Kingwood Line,#37474f,"regional rail: its outer end, Kingwood"
-line,G12,Dallas / Montrose - Cherry Brook Lane BRT,Dallas-Cherry Brook BRT,#ad1457,"BRT: no street carries most of it, so its two ends"
-line,G13,Bush Intercontinental Airport - Pony Express / Willow Crossing BRT,Sam Houston BRT,#00838f,BRT: 73% of it on Sam Houston
-line,G14,Park Row / Vanderwilt - Highway Boulevard BRT,Colonial-Highway Boulevard BRT,#5d4037,"BRT: 40% on Colonial, 40% on Highway Boulevard"
+line,G12,Dallas / Montrose - Cherry Brook Lane BRT,Montrose–Pasadena BRT,#ad1457,hand fix
+line,G13,Bush Intercontinental Airport - Pony Express / Willow Crossing BRT,Bush Airport–Jersey Village BRT,#00838f,hand fix
+line,G14,Park Row / Vanderwilt - Highway Boulevard BRT,Cimarron–Katy BRT,#5d4037,hand fix
 line,G15,Eldridge / Enclave - University of Houston Metro,Orange Line,#ef6c00,rail: the next colour
-line,G16,Sam Houston / Imperial Valley - Eagle Springs / Timber Forest BRT,Will Clayton-Sam Houston BRT,#6a1b9a,"BRT: 47% on Will Clayton, 24% on Sam Houston"
+line,G16,Sam Houston / Imperial Valley - Eagle Springs / Timber Forest BRT,Greenspoint–Atascocita BRT,#6a1b9a,hand fix
 line,G17,Mangum / Watonga - Austin / Grants Lake Metro,Gold Line,#f9a825,rail: the next colour
 line,G18,Downtown Houston - Fairfield Park / Fairfield Green Rail,Cypress Line,#1b5e20,"regional rail: its outer end, Cypress"
 line,G19,Ambassador / Post Oak - Clearwood / Edgebrook Metro,Teal Line,#00897b,rail: the next colour
 line,G20,Ambassador / Post Oak - Woodforest Boulevard Metro,Brown Line,#6d4c41,rail: the next colour
-line,G21,Bush Intercontinental Airport - Northpark Drive BRT,Terminal-Northpark Drive BRT,#ef6c00,"BRT: no street carries most of it, so its two ends"
+line,G21,Bush Intercontinental Airport - Northpark Drive BRT,Bush Airport–Kingwood BRT,#ef6c00,hand fix
 line,G23,Texas Medical Center - Westview / Wilson Rail,Conroe Line,#4a148c,"regional rail: its outer end, Conroe"
-line,G24,Millbend Drive - Grand Parkway BRT,Rayford-Grogans Mill BRT,#c62828,"BRT: 51% on Rayford, 23% on Grogans Mill"
+line,G24,Millbend Drive - Grand Parkway BRT,Grogan's Mill–Rayford BRT,#c62828,hand fix
 line,G25,High Star / Hillcroft - Park Row / Vanderwilt Metro,Pink Line,#d81b60,rail: the next colour
 line,G26,Downtown Houston - Miller Ranch Road Metro,Lime Line,#9e9d24,rail: the next colour
-line,G27,Cherry Brook Lane - FM 646 BRT,Galveston Road-SH-3 BRT,#1565c0,"BRT: 35% on Galveston Road, 18% on SH-3"
-line,G28,Cherry Brook Lane - Repsdorph / NASA BRT,Fairmont-Bay Area BRT,#8e24aa,"BRT: 48% on Fairmont, 18% on Bay Area"
-line,G29,NASA / SH-3 - Miller Ranch Road BRT,Broadway BRT,#00897b,BRT: 64% of it on Broadway
-line,G30,Aliana Trace / Grand - Highway Boulevard BRT,Aliana Trace Drive-Highway Boulevard BRT,#3949ab,"BRT: no street carries most of it, so its two ends"
+line,G27,Cherry Brook Lane - FM 646 BRT,Pasadena–Dickinson BRT,#1565c0,hand fix
+line,G28,Cherry Brook Lane - Repsdorph / NASA BRT,Pasadena–Seabrook BRT,#8e24aa,hand fix
+line,G29,NASA / SH-3 - Miller Ranch Road BRT,Webster–Pearland BRT,#00897b,hand fix
+line,G30,Aliana Trace / Grand - Highway Boulevard BRT,Aliana–Katy BRT,#3949ab,hand fix
