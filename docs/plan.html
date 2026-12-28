@@ -538,7 +538,7 @@ Promise.all([fetch("data/map.json").then(r => r.json()), fetch(growthData("timel
         ["New daily transit trips (DFW Transit's model)", fmt(Y[y].dfw_trips_day)],
         ["Budget", "$2.3B a year"]];
       document.getElementById("mstats").innerHTML = rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("");
-      document.getElementById("mnote").innerHTML = `DFW Transit's own plan on its own timetable, the 2 million riders scenario; what it doesn't spend goes to the rest of the state. <a href="https://dgoodenough.github.io/dfw-transit/map.html">Its map</a>. The high-speed station sits beside Union Station.`;
+      document.getElementById("mnote").innerHTML = `DFW Transit's own plan on its own timetable, the 2 million riders scenario; what it doesn't spend goes to the rest of the state. <a href="${keepGrowth("https://dgoodenough.github.io/dfw-transit/map.html")}">Its map</a>. The high-speed station sits beside Union Station.`;
       return;
     }
     const ps = T.projects.filter(p => p.metro === cur);
