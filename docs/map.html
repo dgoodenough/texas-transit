@@ -87,6 +87,7 @@ select{width:100%;font:13px var(--body);padding:5px;background:var(--surface);co
   <input id="year" type="range" min="2025" max="2100" step="1" value="2050" aria-label="Year">
   <div class="row"><button data-y="2025">Today</button><button data-y="2040">2040</button><button data-y="2050">2050</button><button data-y="2075">2075</button><button data-y="2100">2100</button><button id="play" type="button">▶ Play</button></div>
   <div class="seg" id="scen" role="group" aria-label="Scenario"><button data-key="ratio" aria-pressed="true">Best ratio first</button><button data-key="metros_first" aria-pressed="false">Metros first</button><button data-key="whole_map" aria-pressed="false">Whole map</button></div>
+  <div data-growth="seg"></div>
   <label class="t"><input type="checkbox" id="later" checked> Show what's built later (faint)</label>
 
   <h2>Trip between cities</h2>
@@ -139,6 +140,7 @@ select{width:100%;font:13px var(--body);padding:5px;background:var(--surface);co
 <div id="map" role="region" aria-label="Map of the statewide plan"></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="growth.js"></script>
 <script>
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const fmt = n => Math.round(n).toLocaleString("en-US");
@@ -184,7 +186,7 @@ try { b0 = localStorage.getItem("txmap-base") || b0; } catch (e) {}
 setBase(b0);
 document.querySelectorAll("#base button").forEach(x => x.addEventListener("click", () => setBase(x.dataset.b)));
 
-Promise.all([fetch("data/state.json").then(r => r.json()), fetch("data/timeline.json").then(r => r.json())]).then(([S, T]) => {
+Promise.all([fetch("data/state.json").then(r => r.json()), fetch(growthData("timeline")).then(r => r.json())]).then(([S, T]) => {
   const P = {}; T.projects.forEach(p => { P[p.id] = p; });
   const WP = {}; (T.whole_map_projects || []).forEach(p => { WP[p.id] = p; });
   const STD = {S1: "320 km/h double track", S2: "250 km/h double track", S3: "250 km/h single track with passing loops", S4: "200 km/h single track (higher-speed first)"};
@@ -375,6 +377,7 @@ Promise.all([fetch("data/state.json").then(r => r.json()), fetch("data/timeline.
     return out;
   }
   // the year, plan and trip are kept in the address bar, so a reload or a shared link opens the same view
+  growthSwitch(T);
   const want = new URLSearchParams(location.hash.slice(1));
   let linked = false;   // the link has been read: from here on the page writes it
   function saveLink() {
@@ -453,7 +456,7 @@ Promise.all([fetch("data/state.json").then(r => r.json()), fetch("data/timeline.
       + hand(b, "From") + "</ol>";
     tripLayer.addLayer(L.polyline(route.map(s => [IC.stations[s][0], IC.stations[s][1]]), {color: css("--ink"), weight: 7, opacity: 0.35, interactive: false}));
   }
-  fetch("data/intercity.json").then(r => r.json()).then(d => {
+  fetch(growthData("intercity")).then(r => r.json()).then(d => {
     IC = d;
     const names = Object.keys(d.stations).sort();
     ["tfrom", "tto"].forEach((id, k) => {

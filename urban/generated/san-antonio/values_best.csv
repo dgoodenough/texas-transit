@@ -1,0 +1,16 @@
+cand_id,line_id,name,order,trips_added,capital_added_musd,opex_musd_yr
+S416,G01,Flores-Harry Wurzbach BRT,1,46875,846.5,24.6
+R289,G03,Rittiman-Truemper BRT,2,16626,1107.8,25.1
+R146,G05,Fredericksburg-O'Connor BRT,3,17526,829.8,17.7
+R319,G09,Blue Line,4,68877,4136.4,81.1
+R208,G02,Wurzbach-Loop 410 BRT,5,26139,874.4,25.5
+R312,G08,Red Line,6,28645,2359.5,38.2
+R165,G10,Southcross BRT,7,3543,200.3,3.9
+R079,G11,Green Line,8,47206,5745.9,94.9
+R013,G12,Orange Line,9,34946,3524.0,90.9
+R253,G13,Blanco Road-Broadway BRT,10,7819,828.0,18.5
+R211,G14,Purple Line,11,29258,3903.5,95.4
+R368,G15,Blanco Road-US-281 BRT,12,5112,816.4,23.9
+R236,G17,O'Connor BRT,13,1992,301.1,8.6
+R258,G18,Loop 1604 BRT,14,1624,324.4,6.9
+R403,G16,I-35 BRT,15,6816,1015.0,21.8

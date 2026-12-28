@@ -174,6 +174,15 @@ python tools/build_trip_planner.py
 python tools/build_site.py
 ```
 
+The best case (the site's Growth switch) is a second run on the unscaled county trends:
+
+```
+python study/metro_values.py --best          # only if a metro's lines, growth or costs changed
+TEXAS_GROWTH=best python study/timing.py
+TEXAS_GROWTH=best python tools/build_trip_planner.py
+python study/best_case.py                    # then study/plan_record.py again
+```
+
 Names come from DFW Transit's `metro/names.py` (hand fixes in `urban/names/<id>/`); each metro's editable tables
 (`stages.csv`, `service.csv`) and validation report from `python tools/metro_tables.py`.
 

@@ -20,6 +20,8 @@ import math
 import os
 from collections import defaultdict
 
+from texas.case import COUNTY_GROWTH
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARAMS = os.path.join(ROOT, "texas", "intercity.json")
 
@@ -54,7 +56,7 @@ def load_zones(folder=os.path.join(ROOT, "data", "zones")):
     return out
 
 
-def zone_growth(zones, year, path=os.path.join(ROOT, "data", "zones", "county_growth.csv")):
+def zone_growth(zones, year, path=COUNTY_GROWTH):
     """{zone_id: population in `year` / 2020}, from the counties' trend (tools/build_growth.py)."""
     if year <= 2020:
         return {z: 1.0 for z in zones}

@@ -2,7 +2,8 @@
 
     python study/timing.py
 
-Writes study/timing.md and docs/data/timeline.json (the site's data).
+Writes study/timing.md and docs/data/timeline.json (the site's data). With TEXAS_GROWTH=best (texas/case.py), the best
+case: docs/data/timeline_best.json only.
 
 1. Projects.
    - Urban: each line the generator chose in the metros outside DFW (urban/generated/<id>/candidates.csv),
@@ -46,7 +47,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "study"))
-from texas import conventional as cv, finance, hsr, intercity as ic  # noqa: E402
+from texas import case, conventional as cv, finance, hsr, intercity as ic  # noqa: E402
 import interstate_rail as ir  # noqa: E402
 
 YEARS = list(range(2025, 2101))
@@ -75,10 +76,10 @@ GATE_YEARS = 3        # a Connectivity Program branch starts only after its trun
 URBAN_GENERATED = os.path.join(ROOT, "urban", "generated")   # the metros' networks (study/fixed_point.py points it elsewhere)
 
 
-def texas_pop():
+def texas_pop(path=case.COUNTY_GROWTH):
     """{year: Texas population} from the county trend, linear between its years."""
     tot = {}
-    with open(os.path.join(ROOT, "data", "zones", "county_growth.csv"), encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["county_fips"].startswith("48"):
                 for k, v in r.items():
@@ -239,7 +240,7 @@ def urban_projects():
     out = []
     for m in reg["metros"]:
         d = os.path.join(URBAN_GENERATED, m["id"])
-        with open(os.path.join(d, "summary.json"), encoding="utf-8") as f:
+        with open(case.named(os.path.join(d, "summary.json")), encoding="utf-8") as f:
             s = json.load(f)
         cpath = os.path.join(d, "candidates.csv")
         if not os.path.exists(cpath):   # no corridor dense enough for a candidate (study/urban_metros.md)
@@ -247,7 +248,7 @@ def urban_projects():
         rows = [r for r in csv.DictReader(open(cpath, encoding="utf-8")) if r["status"] == "chosen"]
         if not rows:
             continue
-        with open(os.path.join(d, "values.csv"), encoding="utf-8") as f:
+        with open(case.named(os.path.join(d, "values.csv")), encoding="utf-8") as f:
             val = {r["cand_id"]: r for r in csv.DictReader(f)}
         with open(os.path.join(d, "lines.csv"), encoding="utf-8") as f:
             line_name = {r["line_id"]: r["name"] for r in csv.DictReader(f)}   # with urban/names/'s hand fixes
@@ -627,7 +628,7 @@ def schedule(projects, budget, spend=None, order=None, busy=None):
 def metro_pop(metro_id, y):
     """A metro's people in `y`: its generated network's model runs (today, 2050, 2100), straight lines
     between, flat after 2100; None without them."""
-    p = os.path.join(URBAN_GENERATED, metro_id, "summary.json")
+    p = case.named(os.path.join(URBAN_GENERATED, metro_id, "summary.json"))
     if not os.path.exists(p):
         return None
     s = json.load(open(p, encoding="utf-8"))
@@ -1481,8 +1482,9 @@ def write(runs, pop, dfw, plan, budget, dfw_tax_year):
     L += optimizer_section(runs, budget, pop, dfw)
     L += scenario_section(runs)
     L += whole_map_section(runs, pop)
-    with open(os.path.join(ROOT, "study", "timing.md"), "w", encoding="utf-8") as f:
-        f.write("\n".join(L))
+    if not case.BEST:   # the best case's write-up is study/best_case.md
+        with open(os.path.join(ROOT, "study", "timing.md"), "w", encoding="utf-8") as f:
+            f.write("\n".join(L))
     os.makedirs(os.path.join(ROOT, "docs", "data"), exist_ok=True)
     keep = ("id", "layer", "metro", "metro_name", "name", "mode", "km", "capital", "opex", "fares", "benefit", "wider", "agglom",
             "bond", "land_tax_year", "trips_day", "trips_year", "air_day", "flights_day", "bcr", "bcr_users", "start", "open",
@@ -1491,7 +1493,11 @@ def write(runs, pop, dfw, plan, budget, dfw_tax_year):
 
     def rnd(d, n):
         return {k: (round(v, n) if isinstance(v, float) else v) for k, v in d.items()}
-    data = {"budget_musd": STATE_MUSD, "dfw_musd": DFW_MUSD, "other_musd": avail / len(YEARS), "other_total": avail,
+    def people(best):   # Texas's people in 2050 and 2100, for the pages' growth switch (docs/growth.js)
+        p = texas_pop(case.named(os.path.join(ROOT, "data", "zones", "county_growth.csv"), best))
+        return {str(y): round(p[y]) for y in (2050, 2100)}
+    data = {"growth": case.CASE, "texas_pop": people(case.BEST), "texas_pop_other": people(not case.BEST),
+            "budget_musd": STATE_MUSD, "dfw_musd": DFW_MUSD, "other_musd": avail / len(YEARS), "other_total": avail,
             "years": [YEARS[0], YEARS[-1]], "metro_years": METRO_YEARS,
             "dfw": {"spent": dfw_spent, "bonds": sum(dfw[y]["bond"] for y in YEARS), "connections": CONN,
                     "lines": sum(1 for ln in plan["lines"] if ln["status"] != "existing"), "benefit": y100["benefit"],
@@ -1513,7 +1519,7 @@ def write(runs, pop, dfw, plan, budget, dfw_tax_year):
                                 "pv": round(pv(runs[key]["rows"], "net")),
                                 "pv_half_wider": round(pv(runs[key]["rows"], "net") - 0.5 * pv(runs[key]["rows"], "wider"))}
                           for key, lab in SCENARIOS}}
-    with open(os.path.join(ROOT, "docs", "data", "timeline.json"), "w", encoding="utf-8") as f:
+    with open(case.named(os.path.join(ROOT, "docs", "data", "timeline.json")), "w", encoding="utf-8") as f:
         json.dump(data, f, separators=(",", ":"))
     print("\n".join(L[:60]))
 

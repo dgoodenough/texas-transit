@@ -1,0 +1,53 @@
+{
+ "id": "amarillo",
+ "name": "Amarillo, TX",
+ "texas_pop": 268691,
+ "pop": 268691.0,
+ "jobs": 124760.0,
+ "budget_musd": 2482,
+ "capital_musd": 442.6156462477147,
+ "opex_new_musd": 13.0,
+ "lines": 1,
+ "by_mode": {
+  "brt": {
+   "lines": 1,
+   "km": 12.887188208257157,
+   "capital_musd": 442.6156462477147
+  }
+ },
+ "stations_new": 11,
+ "existing_lines": 0,
+ "pop_800m": 0.10927664871603952,
+ "pop_800m_today": 0.0,
+ "trips_today": 0.0,
+ "trips": 4700.565718936421,
+ "boardings": 4700.56571893642,
+ "jobs_45": 9213.267546151304,
+ "jobs_45_today": null,
+ "asc": 0.3112,
+ "asc_note": "set from the registry (asc +0.311; DFW +0.430): DFW's constant +0.4296 + 0.547 x ln(ACS 2020-24 transit share 0.54% / DFW's 0.67%); slope fitted on Houston (study/urban_metros.py); with a policy package on top (growth.tod, growth.capture)",
+ "minutes": 0.050374917189280194,
+ "commutes": 88839.94953318193,
+ "share": 0.013923814513260841,
+ "future": {
+  "2050": {
+   "trips": 7622.700898315074,
+   "trips_today_lines": 0.0,
+   "pop": 323650.4259128907,
+   "jobs": 148771.25925968244,
+   "share": 0.01893534866399564,
+   "share_today_lines": 0.0,
+   "feeder_opex_musd": 0.0
+  },
+  "2100": {
+   "trips": 11822.793703873871,
+   "trips_today_lines": 0.0,
+   "pop": 391398.0575390761,
+   "jobs": 179933.74388436068,
+   "share": 0.024282363803535687,
+   "share_today_lines": 0.0,
+   "feeder_opex_musd": 0.0
+  }
+ },
+ "valued": "study/metro_values.py"
+}

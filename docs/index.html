@@ -64,6 +64,9 @@ dl.terms{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:10px 18p
 dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 @media (max-width:560px){dl.terms{grid-template-columns:1fr;gap:2px}dl.terms dd{margin-bottom:10px}}
 a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.gsw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.gsw button{font:inherit;font-size:14px;min-height:34px;padding:5px 14px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer}
+.gsw button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 <!-- GoatCounter: pageview counts only, no cookies and no cross-site identifiers. -->
 <script data-goatcounter="https://dgoodenough.goatcounter.com/count"
@@ -85,6 +88,7 @@ a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 <section aria-labelledby="h-buys">
   <div class="eyebrow">What the money buys</div>
   <h2 id="h-buys">By 2100, under one statewide budget</h2>
+  <div data-growth="gsw"></div>
   <div class="big" id="big"></div>
   <p id="buys-note"></p>
 </section>
@@ -163,6 +167,7 @@ a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
     stated where they're made. Source, method and every number: <a href="https://github.com/dgoodenough/texas-transit">github.com/dgoodenough/texas-transit</a>.</p>
 </section>
 </div>
+<script src="growth.js"></script>
 <script>
 const fmt = n => Math.round(n).toLocaleString("en-US");
 // rounded for reading: 4.9 million, 120,000, 4,300
@@ -170,7 +175,7 @@ const approx = n => n >= 1e6 ? (n / 1e6).toFixed(1) + " million" : n >= 1e4 ? fm
 const money = m => (Math.abs(m) >= 1000 ? "$" + (m / 1000).toFixed(1) + "B" : "$" + fmt(m) + "M");
 const hm = m => (m >= 60 ? Math.floor(m / 60) + " h " : "") + String(Math.round(m % 60)).padStart(m >= 60 ? 2 : 1, "0") + (m >= 60 ? "" : " min");
 const LAB = {ratio: "Best ratio first", metros_first: "Metros first", whole_map: "The whole map"};
-Promise.all([fetch("data/timeline.json").then(r => r.json()), fetch("data/intercity.json").then(r => r.json()),
+Promise.all([fetch(growthData("timeline")).then(r => r.json()), fetch(growthData("intercity")).then(r => r.json()),
              fetch("data/map.json").then(r => r.json())]).then(([T, IC, M]) => {
   document.getElementById("budget").textContent = "$" + (T.budget_musd / 1000).toFixed(1) + "B";
   const S = T.scenarios.ratio, last = S.yearly[S.yearly.length - 1];
@@ -226,7 +231,7 @@ Promise.all([fetch("data/timeline.json").then(r => r.json()), fetch("data/interc
     if (!m) return;
     const n = (byM[m.id] || []).length;
     if (m.id !== "dfw" && !n) { document.getElementById("findnote").innerHTML = `No corridor in ${m.name.split(" (")[0]} reaches the density for BRT or rail; its intercity station is on <a href="map.html">the map</a>.`; return; }
-    location.href = m.id === "dfw" ? "https://dgoodenough.github.io/dfw-transit/map.html" : m.page || `plan.html?metro=${m.id}#urb-h`;
+    location.href = m.id === "dfw" ? "https://dgoodenough.github.io/dfw-transit/map.html" : m.page || keepGrowth(`plan.html?metro=${m.id}#urb-h`);
   });
   // schedules
   document.querySelector("#scen tbody").innerHTML = ["ratio", "metros_first", "whole_map"].map(k => {
@@ -242,6 +247,7 @@ Promise.all([fetch("data/timeline.json").then(r => r.json()), fetch("data/interc
   document.getElementById("honest-gate").innerHTML = `<b>Few projects survive bad luck:</b> with costs 45% over the estimate and riders 30% under it, `
     + `${pass} of ${ps.length} projects still return 80 cents on the dollar. So the plan commits to construction only when a project's `
     + `refreshed numbers, at 30% design, clear that bar; until then it protects the right-of-way and does the design.`;
+  growthSwitch(T);
 }).catch(e => { document.getElementById("buys-note").textContent = "The plan's numbers didn't load: " + e; });
 </script>
 </body>

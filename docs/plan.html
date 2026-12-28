@@ -146,6 +146,7 @@ a{color:var(--metro)}
     <button type="button" data-key="whole_map" aria-pressed="false">The whole map</button>
   </div>
   <p class="note" id="scen-note"></p>
+  <div data-growth="chips"></div>
 </div>
 
 <div class="figs" aria-label="Totals for the selected year">
@@ -256,6 +257,7 @@ a{color:var(--metro)}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="growth.js"></script>
 <script>
 (function () {
 const NS = "http://www.w3.org/2000/svg";
@@ -266,7 +268,7 @@ const money = m => (m < 0 ? "−" : "") + (Math.abs(m) >= 1000 ? "$" + (Math.abs
 const pathD = pts => pts.map((p, i) => (i ? "L" : "M") + p[0] + " " + p[1]).join("");
 const status = (p, y) => !p || !p.open ? "never" : p.open <= y ? "open" : p.start <= y ? "building" : "later";
 
-Promise.all([fetch("data/map.json").then(r => r.json()), fetch("data/timeline.json").then(r => r.json())]).then(([M, T]) => {
+Promise.all([fetch("data/map.json").then(r => r.json()), fetch(growthData("timeline")).then(r => r.json())]).then(([M, T]) => {
   const P = {}; T.projects.forEach(p => { P[p.id] = p; });
   // an urban line's new daily trips in year y: its 2050 value along its metro's trajectory (timeline.json urban_traj)
   function urbanTrips(p, y) {
@@ -302,7 +304,7 @@ Promise.all([fetch("data/map.json").then(r => r.json()), fetch("data/timeline.js
   const NOTES = {
     ratio: `Every project in one queue, best ratio first, then reordered by a search over the build order where that buys more (adopted in the cabinet's third session: it gains about ${Math.round((T.order_gain_busd[1] / T.order_gain_busd[0] - 1) * 100)}%, and still gains when costs run 45% over and riders 30% under). Projects that return at least half their cost go ahead of weaker ones. The Triangle's high-speed lines come first; each metro's lines open as their value earns a place.`,
     whole_map: "The cabinet's plan (study/hsr_buildout.md): high-speed rail built the way a permanent delivery office would, cheaper over time, thin legs to lighter standards, a federal match on the track in Texas, and, as in every plan here, the neighbouring states paying for the track in theirs with the federal money that comes with it. The branches have their own ring-fenced money (an eighth of a cent of sales tax plus the busier lines' operating surplus), so they never take a metro line's place, and a branch starts only once the line it hangs off has run three years. " + wholeMapYears() + ".",
-    metros_first: `Each metro gets its own stream, its share of the budget at DFW's rate spread over ${T.metro_years} years from 2025, and builds its lines in order. Intercity rail takes the rest. The metros finish decades sooner; the high-speed lines open 10-15 years later.`};
+    metros_first: `Each metro gets its own stream, its share of the budget at DFW's rate spread over ${T.metro_years} years from 2025, and builds its lines in order. Intercity rail takes the rest. The metros finish decades sooner; Dallas–Houston high-speed rail opens in ${T.scenarios.metros_first.when["hsr:TC"][1]} instead of ${T.scenarios.ratio.when["hsr:TC"][1]}.`};
   function useScenario(key) {
     scen = key;
     const S = T.scenarios[key];
@@ -312,6 +314,7 @@ Promise.all([fetch("data/map.json").then(r => r.json()), fetch("data/timeline.js
     document.getElementById("scen-note").textContent = NOTES[key] + (S.pv ? ` Worth ${money(S.pv)} in all (present value at 3%, 2025-2100), or ${money(S.pv_half_wider)} counting half the wider benefits.` : "");
   }
   useScenario("ratio");
+  growthSwitch(T);
   // ---- what it takes (timeline.json levers: the whole-map schedule for each lever setting)
   if (T.levers) {
     const L = {costs: "central", rail_fund: "1", surplus: "1", federal: "1", partners: "1"};

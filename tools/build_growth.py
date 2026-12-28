@@ -6,7 +6,8 @@ Each US county keeps its own 2010-2020 annual growth rate, fading by half every 
 (so fast-growing counties don't compound without end), from its 2020 population. The counties are then
 scaled together, year by year, so the US adds up to the Census Bureau's projection (US_TOTAL): on
 their own the trends add up to 496M Americans in 2100, against the Bureau's 366M (study/review.md). Writes
-data/zones/county_growth.csv: county_fips, pop_2010, pop_2020, then a column per year in YEARS.
+data/zones/county_growth.csv: county_fips, pop_2010, pop_2020, then a column per year in YEARS. county_growth_best.csv
+is the same without that scaling, for the best case (texas/case.py, study/best_case.md).
 
 This is a trend extrapolation, not an official projection. The Texas Demographic Center's county
 projections (to 2060) would replace it; their download is behind a usage survey for its users
@@ -47,11 +48,15 @@ def project(p2010, p2020, year):
 
 def main():
     c10, c20 = counties(2010), counties(2020)
-    out = os.path.join(ROOT, "data", "zones", "county_growth.csv")
-    tx = {y: 0.0 for y in [2020] + YEARS}
     now = sum(c20.values())
     trend = {y: sum(project(c10.get(f, 0), c20[f], y) for f in c20) for y in YEARS}
     scale = {y: US_TOTAL[y] / US_TOTAL[2020] * now / trend[y] for y in YEARS}
+    for name, by in (("county_growth.csv", scale), ("county_growth_best.csv", dict.fromkeys(YEARS, 1.0))):
+        write(os.path.join(ROOT, "data", "zones", name), c10, c20, by)
+
+
+def write(out, c10, c20, scale):
+    tx = {y: 0.0 for y in [2020] + YEARS}
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["county_fips", "pop_2010", "pop_2020"] + [f"pop_{y}" for y in YEARS])

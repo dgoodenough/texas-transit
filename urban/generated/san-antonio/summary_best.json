@@ -1,0 +1,58 @@
+{
+ "id": "san-antonio",
+ "name": "San Antonio-New Braunfels, TX",
+ "texas_pop": 2558143,
+ "pop": 2558143.0,
+ "jobs": 1138312.0,
+ "budget_musd": 59083,
+ "capital_musd": 26813.1455853396,
+ "opex_new_musd": 577.0,
+ "lines": 15,
+ "by_mode": {
+  "brt": {
+   "lines": 10,
+   "km": 223.42555910792905,
+   "capital_musd": 7143.792800182388
+  },
+  "metro": {
+   "lines": 5,
+   "km": 106.25017601340221,
+   "capital_musd": 19669.352785157214
+  }
+ },
+ "stations_new": 229,
+ "existing_lines": 0,
+ "pop_800m": 0.18180670796813664,
+ "pop_800m_today": 0.0,
+ "trips_today": 0.0,
+ "trips": 170691.57030574125,
+ "boardings": 217854.76481557876,
+ "jobs_45": 99288.61739178869,
+ "jobs_45_today": null,
+ "asc": 0.778,
+ "asc_note": "set from the registry (asc +0.778; DFW +0.430): DFW's constant +0.4296 + 0.547 x ln(ACS 2020-24 transit share 1.26% / DFW's 0.67%); slope fitted on Houston (study/urban_metros.py); with a policy package on top (growth.tod, growth.capture, access.feeder, access.micromobility, access.kiss_ride, access.walk_max_m, access.walk_circuity, access.pnr_min_km, access.pnr_suburban, ridership.parking_policy)",
+ "minutes": 12.348487850030264,
+ "commutes": 810576.9528135251,
+ "share": 0.0554158789428574,
+ "future": {
+  "2050": {
+   "trips": 343004.79178197734,
+   "trips_today_lines": 0.0,
+   "pop": 3992118.0859650313,
+   "jobs": 1710575.5677365256,
+   "share": 0.07410395525387792,
+   "share_today_lines": 0.0,
+   "feeder_opex_musd": 324.445142422721
+  },
+  "2100": {
+   "trips": 591166.3457628695,
+   "trips_today_lines": 0.0,
+   "pop": 5977441.881652112,
+   "jobs": 2561552.337668635,
+   "share": 0.08528839364709001,
+   "share_today_lines": 0.0,
+   "feeder_opex_musd": 419.796758375937
+  }
+ },
+ "valued": "study/metro_values.py"
+}

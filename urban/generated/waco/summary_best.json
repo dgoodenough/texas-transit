@@ -1,0 +1,53 @@
+{
+ "id": "waco",
+ "name": "Waco, TX",
+ "texas_pop": 295782,
+ "pop": 295782.0,
+ "jobs": 129143.0,
+ "budget_musd": 2733,
+ "capital_musd": 488.70192088964336,
+ "opex_new_musd": 14.1,
+ "lines": 1,
+ "by_mode": {
+  "brt": {
+   "lines": 1,
+   "km": 14.423397362988116,
+   "capital_musd": 488.70192088964336
+  }
+ },
+ "stations_new": 11,
+ "existing_lines": 0,
+ "pop_800m": 0.087127922681909,
+ "pop_800m_today": 0.0,
+ "trips_today": 0.0,
+ "trips": 2409.7870338898288,
+ "boardings": 2409.787033889829,
+ "jobs_45": 4882.13601338996,
+ "jobs_45_today": null,
+ "asc": 0.057,
+ "asc_note": "set from the registry (asc +0.057; DFW +0.430): DFW's constant +0.4296 + 0.547 x ln(ACS 2020-24 transit share 0.34% / DFW's 0.67%); slope fitted on Houston (study/urban_metros.py); with a policy package on top (growth.tod, growth.capture)",
+ "minutes": 0.04732558727264404,
+ "commutes": 91961.0259904113,
+ "share": 0.0068959048224267235,
+ "future": {
+  "2050": {
+   "trips": 4294.430509486974,
+   "trips_today_lines": 0.0,
+   "pop": 367125.4194619795,
+   "jobs": 157353.79261675675,
+   "share": 0.010085834347919214,
+   "share_today_lines": 0.0,
+   "feeder_opex_musd": 0.0
+  },
+  "2100": {
+   "trips": 6759.701599391003,
+   "trips_today_lines": 0.0,
+   "pop": 443157.9183067307,
+   "jobs": 189949.45464925168,
+   "share": 0.013151428861620962,
+   "share_today_lines": 0.0,
+   "feeder_opex_musd": 0.0
+  }
+ },
+ "valued": "study/metro_values.py"
+}
