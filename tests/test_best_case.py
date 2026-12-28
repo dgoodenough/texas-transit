@@ -36,6 +36,8 @@ class BestCaseTests(unittest.TestCase):
         hsr = [{p["id"]: p["capital"] for p in T["projects"] if p["layer"] != "urban"} for T in (a, b)]
         self.assertEqual(*hsr)
         self.assertEqual(a["dfw"]["spent"], b["dfw"]["spent"])
+        trips = [T["scenarios"]["ratio"]["yearly"][-1]["dfw_trips_day"] for T in (a, b)]
+        self.assertGreater(trips[1], trips[0])   # DFW Transit's own best case (data/dfw/dfw_plan_best.json)
         self.assertEqual(a["texas_pop"], b["texas_pop_other"])
         self.assertGreater(b["texas_pop"]["2100"], a["texas_pop"]["2100"])
 

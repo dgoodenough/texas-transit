@@ -43,7 +43,7 @@ def metro_connections(stations):
             if d <= LOCAL_KM and (name not in out or d < out[name]["km"]):
                 out[name] = {"page": f"metros/{mid}{'-best' if case.BEST else ''}.html", "metro": reg[mid]["name"].split(",")[0].split("(")[0].split("-")[0].strip(),
                              "station": sid, "name": nm, "km": round(d, 2)}
-    dfw = "https://dgoodenough.github.io/dfw-transit/map.html"
+    dfw = f"https://dgoodenough.github.io/dfw-transit/map{'-best' if case.BEST else ''}.html"
     for name in ("Dallas", "Fort Worth", "Denton"):
         if name in stations and name not in out:
             out[name] = {"page": dfw, "metro": "Dallas-Fort Worth", "station": None, "name": None, "km": None}

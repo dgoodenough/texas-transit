@@ -1,6 +1,6 @@
 """Dallas-Fort Worth's own plan, as the statewide plan uses it: data/dfw/dfw_plan.json.
 
-    python tools/build_dfw.py
+    python tools/build_dfw.py                       (TEXAS_GROWTH=best: dfw_plan_best.json, on DFW Transit's best case)
 
 From DFW Transit (vendor/dfw-transit), its default scenario, the 2 million riders plan
 (scenarios/two_million, results/two_million):
@@ -22,7 +22,10 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DFW = os.path.join(ROOT, "vendor", "dfw-transit")
 SCENARIO = "two_million"
-OUT = os.path.join(ROOT, "data", "dfw", "dfw_plan.json")
+sys.path.insert(0, ROOT)
+from texas import case  # noqa: E402
+OUT = case.named(os.path.join(ROOT, "data", "dfw", "dfw_plan.json"))
+RESULTS = ("results", "best_case") if case.BEST else ("results",)   # DFW Transit tools/build_best_case.py
 
 
 def read(*parts):
@@ -40,8 +43,8 @@ def thin(pts, tol_deg=0.0012):
 
 
 def main():
-    plan = {int(r["year"]): r for r in read("results", SCENARIO, "years.csv")}
-    base = {int(r["year"]): r for r in read("results", "current_track", "years.csv")}
+    plan = {int(r["year"]): r for r in read(*RESULTS, SCENARIO, "years.csv")}
+    base = {int(r["year"]): r for r in read(*RESULTS, "current_track", "years.csv")}
     yearly = []
     prev = 0.0
     for y in sorted(plan):
@@ -61,7 +64,7 @@ def main():
         net = network.Network.load(SCENARIO, cfg)
     finally:
         os.chdir(cwd)
-    info = {r["line_id"]: r for r in read("results", SCENARIO, "lines.csv")}
+    info = {r["line_id"]: r for r in read(*RESULTS, SCENARIO, "lines.csv")}
     lines = []
     for lid, ln in net.lines.items():
         r = info.get(lid, {})
@@ -72,14 +75,14 @@ def main():
     stations = [{"id": r["station_id"], "name": r["name"], "lat": float(r["lat"]), "lon": float(r["lon"]),
                  "year": int(r["year_opens"]), "lines": r["lines"], "modes": r["modes"],
                  "pop_1km": float(r["pop_1km"] or 0), "jobs_1km": float(r["jobs_1km"] or 0)}
-                for r in read("results", SCENARIO, "stations.csv")]
+                for r in read(*RESULTS, SCENARIO, "stations.csv")]
     zones = [{"lat": float(r["lat"]), "lon": float(r["lon"]), "pop": float(r["pop"] or 0), "jobs": float(r["jobs"] or 0)}
              for r in read("data", "metroplex_density.csv")]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"scenario": SCENARIO, "yearly": yearly, "lines": lines, "stations": stations, "zones": zones}, f,
                   separators=(",", ":"))
-    print(f"wrote data/dfw/dfw_plan.json: {len(lines)} lines, {len(stations)} stations, {len(zones)} zones "
+    print(f"wrote {os.path.relpath(OUT, ROOT)}: {len(lines)} lines, {len(stations)} stations, {len(zones)} zones "
           f"({os.path.getsize(OUT) / 1e6:.1f} MB)")
 
 

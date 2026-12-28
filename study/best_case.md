@@ -8,13 +8,13 @@ What the same plan is worth if Texas keeps growing the way it did from 2010 to 2
 |---|---|---|
 | Texans, 2050 | 38.8M | **43.2M** |
 | Texans, 2100 | 47.3M | **63.6M** |
-| New daily metro trips, 2100, Dallas-Fort Worth included | 3.96M | **4.92M** |
+| New daily metro trips, 2100, Dallas-Fort Worth included | 3.96M | **5.27M** |
 | Intercity trips a year, 2100 | 71M | **95M** |
 | High-speed rail, back per dollar | $0.33 | **$0.43** |
 | Dallas-Houston, back per dollar | $0.68 | **$0.78** |
 | Metro lines outside Dallas-Fort Worth, back per dollar | $0.69 | **$0.87** |
 | Projects that return what they cost | 9 of 96 | **24 of 96** |
-| The whole schedule's worth, present value | $130.4B | **$171.6B** |
+| The whole schedule's worth, present value | $130.4B | **$174.7B** |
 | Running cost not covered by fares, 2100 | $7.6B | **$6.0B** |
 
 ## What changes, and what doesn't
@@ -22,8 +22,8 @@ What the same plan is worth if Texas keeps growing the way it did from 2010 to 2
 - **Growth is the only difference.** Every county keeps its own 2010-2020 trend, fading by half every 40 years. In the standard case the same trends are scaled down so the country adds up to the Census Bureau's projection (366M people in 2100, against 496M on the trends alone).
 - **The corrections stay.** Only trips of 50 miles or more count as intercity, shared track is paid for once, trains are added where seats run out, and construction carries interest. Those were mistakes, so undoing them would not be optimism.
 - **The lines are the same,** at the same cost in today's prices and in the same order within each metro. The networks were drawn for this faster growth in the first place. The statewide order is searched again, so opening years move, and with them the prices the lines are built at.
-- **Dallas-Fort Worth doesn't change.** It runs DFW Transit's plan, which has its own growth.
-- **The five metro map pages** have the same switch: the best case's are evaluated on that metro's own trend, with the best case's opening years.
+- **Dallas-Fort Worth** runs DFW Transit's plan, with the same lines and opening years. That plan already assumes faster growth than the expected case; its best case keeps that path to 2060 and follows the counties' trends once they pass it.
+- **The metro maps,** Dallas-Fort Worth's included, have the same switch: the best case's are evaluated on that metro's own growth, with the best case's opening years.
 
 ## High-speed lines
 

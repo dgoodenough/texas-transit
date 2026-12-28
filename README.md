@@ -43,7 +43,7 @@ Best ratio first, the plan's main schedule (every figure is from the last run):
 
 - **Metros outside Dallas-Fort Worth:** 73 lines, 73 of them open by 2100, $110.1B in the prices of the years they open.
 - **Commutes by transit with every line built, 2100:** Houston 6.1%, San Antonio 8.0%, Austin 10.3%, El Paso 7.4%.
-- **Best case**, if every county keeps growing on its own trend (63.6M Texans in 2100): 4.92M daily metro trips and 95M intercity trips a year in 2100; Dallas-Houston returns $0.78 per dollar; 24 of 96 projects pay for themselves. It's the Growth switch on the site; [`study/best_case.md`](study/best_case.md) compares the two.
+- **Best case**, if every county keeps growing on its own trend (63.6M Texans in 2100): 5.27M daily metro trips and 95M intercity trips a year in 2100; Dallas-Houston returns $0.78 per dollar; 24 of 96 projects pay for themselves. It's the Growth switch on the site; [`study/best_case.md`](study/best_case.md) compares the two.
 
 <!-- /results -->
 
@@ -179,6 +179,7 @@ The best case (the site's Growth switch) is a second run on the unscaled county 
 
 ```
 python study/metro_values.py --best          # only if a metro's lines, growth or costs changed
+TEXAS_GROWTH=best python tools/build_dfw.py  # only if DFW's plan changed
 TEXAS_GROWTH=best python study/timing.py
 TEXAS_GROWTH=best python tools/build_metro_pages.py
 TEXAS_GROWTH=best python tools/build_trip_planner.py

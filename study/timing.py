@@ -426,7 +426,7 @@ def dfw_layer():
     open, like the other metros' lines, and since DFW's timetable is fixed the proceeds go to the
     statewide pot. Returns {year: {...}} and the plan."""
     import numpy as np
-    plan = json.load(open(os.path.join(ROOT, "data", "dfw", "dfw_plan.json"), encoding="utf-8"))
+    plan = json.load(open(case.named(os.path.join(ROOT, "data", "dfw", "dfw_plan.json")), encoding="utf-8"))
     z = plan["zones"]
     lat = np.array([q["lat"] for q in z])
     lon = np.array([q["lon"] for q in z])

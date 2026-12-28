@@ -481,7 +481,7 @@ Promise.all([fetch("data/map.json").then(r => r.json()), fetch(growthData("timel
     const m = M.metros.find(x => x.id === id);
     chips.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
     document.getElementById("mname").textContent = m.name;
-    const ml = document.getElementById("mlink"), pg = m.dfw ? "https://dgoodenough.github.io/dfw-transit/map.html" : m.page && keepGrowth(m.page);
+    const ml = document.getElementById("mlink"), pg = m.dfw ? keepGrowth("https://dgoodenough.github.io/dfw-transit/map.html") : m.page && keepGrowth(m.page);
     ml.hidden = !pg;
     if (pg) ml.innerHTML = `<a href="${pg}">Open ${m.dfw ? "DFW Transit" : m.name.split(/[-(]/)[0].trim()}'s full map →</a> <span class="note">stations, trip planner, diagram</span>`;
     if (!cacheM[id]) cacheM[id] = await fetch(`data/metros/${id}.json`).then(r => r.json());
@@ -538,7 +538,7 @@ Promise.all([fetch("data/map.json").then(r => r.json()), fetch(growthData("timel
         ["New daily transit trips (DFW Transit's model)", fmt(Y[y].dfw_trips_day)],
         ["Budget", "$2.3B a year"]];
       document.getElementById("mstats").innerHTML = rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("");
-      document.getElementById("mnote").innerHTML = `DFW Transit's own plan on its own timetable, the 2 million riders scenario; what it doesn't spend goes to the rest of the state. <a href="https://dgoodenough.github.io/dfw-transit/map.html">Its map</a>. The high-speed station sits beside Union Station.`;
+      document.getElementById("mnote").innerHTML = `DFW Transit's own plan on its own timetable, the 2 million riders scenario; what it doesn't spend goes to the rest of the state. <a href="${keepGrowth("https://dgoodenough.github.io/dfw-transit/map.html")}">Its map</a>. The high-speed station sits beside Union Station.`;
       return;
     }
     const ps = T.projects.filter(p => p.metro === cur);

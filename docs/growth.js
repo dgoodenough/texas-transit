@@ -1,16 +1,16 @@
 /* Which growth the statewide pages show. "?growth=best" reads the best case's data (data/timeline_best.json and
    data/intercity_best.json: every county keeps its own trend); without it, the standard case, scaled to the Census
-   projection. Any element with data-growth becomes the switch; links between the pages, the metro maps included, keep the choice.
+   projection. Any element with data-growth becomes the switch; links between the pages, the metro maps and DFW's included, keep the choice.
    How the two compare: study/best_case.md. */
 const GROWTH_BEST = new URLSearchParams(location.search).get("growth") === "best";
 const growthData = name => `data/${name}${GROWTH_BEST ? "_best" : ""}.json`;
-const keepGrowth = url => GROWTH_BEST ? url.replace(/^(metros\/[a-z-]+?)(?:-best)?\.html/, "$1-best.html").replace(/^((?:index|plan|map)\.html)(?:\?([^#]*))?/, (_, page, q) => `${page}?growth=best${q ? "&" + q : ""}`) : url;
+const keepGrowth = url => GROWTH_BEST ? url.replace(/^(metros\/[a-z-]+?)(?:-best)?\.html/, "$1-best.html").replace(/(\/dfw-transit\/)map\.html/, "$1map-best.html").replace(/^((?:index|plan|map)\.html)(?:\?([^#]*))?/, (_, page, q) => `${page}?growth=best${q ? "&" + q : ""}`) : url;
 
 function growthSwitch(T) {
   const m = y => Math.round(T.texas_pop[y] / 1e6), other = y => Math.round(T.texas_pop_other[y] / 1e6);
   const note = GROWTH_BEST
     ? `Best case: every county keeps growing on its own trend, to ${m(2100)} million Texans in 2100 instead of ${other(2100)} million. `
-      + `Same lines, costs and rules. Dallas–Fort Worth's plan doesn't change.`
+      + `Same lines, costs and rules.`
     : `Growth adds up to the Census projection: ${m(2100)} million Texans in 2100. Best case: ${other(2100)} million, every county on its own trend.`;
   document.querySelectorAll("[data-growth]").forEach(box => {
     box.innerHTML = `<div role="group" aria-label="Growth" class="${box.dataset.growth}"></div><p class="note small"></p>`;
