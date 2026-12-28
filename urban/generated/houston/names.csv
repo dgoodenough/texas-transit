@@ -389,13 +389,6 @@ station,N0332,Northpark Plaza / Royal Crossing,Northpark Plaza / Royal Crossing,
 station,N0333,Northpark / Soaring Woods,Northpark Drive,,street Northpark Drive (0 m)
 station,N0334,Burke / Spencer,Burke / Spencer,,cross streets Burke x Spencer (63 m)
 station,N0335,Burke / Fairmont,Burke / Fairmont,,cross streets Burke x Fairmont (448 m)
-station,N0336,Fairmont / Strawberry,Fairmont / Strawberry,,cross streets Fairmont x Strawberry (92 m)
-station,N0337,Fairmont / Allen-Genoa,Fairmont / Allen-Genoa,,cross streets Fairmont x Allen-Genoa (25 m)
-station,N0338,Edgebrook / Galveston,Edgebrook Drive / Galveston Road,,cross streets Edgebrook Drive x Galveston Road (27 m)
-station,N0339,Edgebrook / Theta,Edgebrook Drive / Theta,,cross streets Edgebrook Drive x Theta (62 m)
-station,N0340,Gulf / Shawnee,Gulf / Monroe,,"nearest streets Gulf (857 m), Monroe (900 m)"
-station,N0341,Monroe Road,Monroe Road,,street Monroe Road (36 m)
-station,N0342,Telephone / Monroe,Hobby Airport,,landmark Hobby Airport (0 m)
 station,N0343,Cavalcade / Elysian,Cavalcade / Elysian,,"nearest streets Cavalcade (392 m), Elysian (400 m)"
 station,N0344,Hardy / Little York,Hardy / Little York,,cross streets Hardy x Little York (99 m)
 station,N0345,Hardy / Benmar,Hardy / Benmar,,cross streets Hardy x Benmar (121 m)
@@ -541,7 +534,6 @@ line,G18,Downtown Houston - Fairfield Park / Fairfield Green Rail,Cypress Line,#
 line,G19,Ambassador / Post Oak - Clearwood / Edgebrook Metro,Teal Line,#00897b,rail: the next colour
 line,G20,Ambassador / Post Oak - Woodforest Boulevard Metro,Brown Line,#6d4c41,rail: the next colour
 line,G21,Bush Intercontinental Airport - Northpark Drive BRT,Terminal-Northpark Drive BRT,#ef6c00,"BRT: no street carries most of it, so its two ends"
-line,G22, BRT,Edgebrook Drive-Burke BRT,#2e7d32,"BRT: 38% on Edgebrook Drive, 30% on Burke"
 line,G23,Texas Medical Center - Westview / Wilson Rail,Conroe Line,#4a148c,"regional rail: its outer end, Conroe"
 line,G24,Millbend Drive - Grand Parkway BRT,Rayford-Grogans Mill BRT,#c62828,"BRT: 51% on Rayford, 23% on Grogans Mill"
 line,G25,High Star / Hillcroft - Park Row / Vanderwilt Metro,Pink Line,#d81b60,rail: the next colour

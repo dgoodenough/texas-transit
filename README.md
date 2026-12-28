@@ -16,6 +16,13 @@ $308 per resident per year (2025 dollars). For Texas's 29.15M residents (2020) t
 riders per dollar under that flat budget, as DFW Transit's 2 million plan does; how much goes to
 high-speed rail versus metro systems is an output, not an input.
 
+## Results
+
+<!-- results: written by study/plan_record.py -->
+<!-- /results -->
+
+The December 2026 review (`study/review.md`) lists what was changed to get here and why.
+
 ## Texas at a glance (2020 Census, 2023 OMB metro definitions)
 
 - 26 metropolitan areas. The big four hold 67% of the state: Dallas-Fort Worth 7.64M,
@@ -55,31 +62,30 @@ high-speed rail versus metro systems is an output, not an input.
    corridor counts and NextGen NHTS long-distance trips.
 2. **Intercity demand model** (`texas/intercity.py`, parameters in `texas/intercity.json`): today's
    trips between NextGen zones as the base, a pivot-point nested logit (air and rail in one nest)
-   for new rail; each county uses its own nearest station. First results in
-   `study/hsr_first_look.md`: with today's travel, Texas Central carries about 4.9M trips a year
-   (Dallas - Houston 1.6M of them) and a Texas Triangle about 22M.
-3. **High-speed rail options** (`texas/hsr.py`, `study/hsr_options.md`): 14 corridors ranked by new
-   riders per dollar in 2050, with trend growth (`tools/build_growth.py`) and induced trips. The
-   first three form the Triangle's west and south sides: Austin - San Antonio ($14B, about 15M
-   trips a year), Houston - Austin ($24B) and Dallas - Austin ($31B): 41M trips a year for $68B.
-   Next: operating costs and revenue, then timing under the budget alongside the urban layer.
+   for new rail; each county uses its own nearest station. Only car trips of 50 miles or more count
+   between neighbouring metros. An early look, on today's travel and before the model was finished, is in
+   `study/hsr_first_look.md`; its numbers are out of date.
+3. **High-speed rail options** (`texas/hsr.py`, `study/hsr_options.md`): 16 corridors ranked by new
+   riders per dollar in 2050. Each county grows on its own 2010-2020 trend, scaled so the country adds
+   up to the Census Bureau's projection (`tools/build_growth.py`). Trains are added where the timetable
+   has too few seats, and building costs carry interest until a line opens.
    Houston west (`study/hsr_houston_west.md`): one line Houston - Austin - San Antonio beats a wye,
    the I-10 line and the T-Bone per dollar; splitting trains at a junction halves each branch's
    frequency and costs more riders than the shorter route wins.
 4. **Urban systems** (`study/urban_metros.py`, `study/urban_metros.md`): a generated rail and BRT
-   network for each of the other 25 metros at DFW's rate per resident. $105B of the $172B budget
-   buys 93 lines, mostly BRT: about 444,000 daily transit trips against 59,000 today. Houston
-   alone is $61B and 219,000 trips. Ten metros get no line, because nothing there is dense enough
-   for rail or BRT. One check is a warning: at its constant the model puts 16,000 riders a day on
+   network for each of the other 24 metros at DFW's rate per resident. `study/metro_values.py` then
+   takes out the lines that add too little to the finished network, puts the rest in an order where each
+   meets a line already open, and charges shared track once. Twelve metros get no line, because nothing
+   there is dense enough for rail or BRT. One check is a warning: at its constant the model puts 16,000 riders a day on
    Austin's Red Line, and NTD counts 1,600, so infrequent rail is overrated.
 5. **Interstate rail** (`texas/conventional.py`, `study/interstate_rail.md`): conventional trains,
    two or four a day at up to 79 mph on upgraded freight track, on seven corridors. Calibrated to
    the Heartland Flyer's 80,000 riders a year (Amtrak FY2024). At four trains a day, I-20 (Dallas -
-   Shreveport - Jackson, 0.86M new trips a year for $2.6B) and the Sunset route (Houston - New
-   Orleans, 0.58M for $2.1B) lead. Monterrey (a gravity estimate past the border) gets 0.13M.
+   Shreveport - Jackson, 0.60M new trips a year for $2.6B) and the Sunset route (Houston - New
+   Orleans, 0.50M for $2.1B) lead. Monterrey (a gravity estimate past the border) gets 0.17M.
    Kansas City, Memphis and Albuquerque add little, because the data only has trips with a Texas
    end. All seven together are $14B of capital and run about $330M a year more than fares bring
-   in. On the same routes, high-speed rail carries seven to eleven times the riders, at 40-60% of
+   in. On the same routes, high-speed rail carries four to seventeen times the riders, at 25-75% of
    the riders per dollar of capital.
 6. **Timing and the site** (`study/timing.py`, `study/timing.md`, `docs/`): one statewide plan
    under one budget. Dallas-Fort Worth runs DFW Transit's 2 million riders plan on its own
@@ -115,8 +121,7 @@ high-speed rail versus metro systems is an output, not an input.
    Then, in `study/urban_metros.md`: each metro's own growth and the 2 million plan's station-area
    land use (2050, 2100); the policy package and DFW's 75-year budget in Houston, Austin, San
    Antonio and El Paso; lines chosen by the full demand model rather than the sketch; and branches
-   off shared trunks. In 2100 Houston reaches 7.7% of commutes by transit, San Antonio 9.0%,
-   Austin 10.3% and El Paso 6.5%, against DFW's 7.3% under its own plan.
+   off shared trunks. The shares they reach are under Results, above.
 
 ## What it would take to build every high-speed corridor
 
@@ -137,7 +142,8 @@ and residents (`study/site_review.md`). Every page opens in 2050 and shares one 
 - `metros/<id>.html`: DFW Transit's own map page for each big metro (line and station pages, a door-to-door
   trip planner, data layers, a diagram), on the metro's own model
 
-Rebuild after a model run, in this order: `python study/timing.py`, `python study/decade_review.py`,
+Rebuild after a model run, in this order: `python study/metro_values.py` (if a metro's lines, growth or costs changed),
+`python study/timing.py`, `python study/decade_review.py`,
 `python study/plan_record.py`, then `python tools/build_site.py`, `python tools/build_metro_maps.py`,
 `python tools/build_state_map.py`, `python tools/build_metro_pages.py`, `python tools/build_trip_planner.py`
 and `python tools/build_site.py` again (it links the metro pages). Names come from DFW Transit's

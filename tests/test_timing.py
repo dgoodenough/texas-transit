@@ -54,8 +54,9 @@ class ScheduleTests(unittest.TestCase):
         b = project("b", 1000, 100, opex=50, fares=10)
         timing.ratio(a)
         timing.ratio(b)
-        self.assertAlmostEqual(a["bcr"], 100 * timing.PV_FACTOR / 1000)
-        self.assertAlmostEqual(b["bcr"], 100 * timing.PV_FACTOR / (1000 + 40 * timing.PV_FACTOR))
+        cap = 1000 * timing.interest(2)   # two years of building, carried at 3% to opening
+        self.assertAlmostEqual(a["bcr"], 100 * timing.PV_FACTOR / cap)
+        self.assertAlmostEqual(b["bcr"], 100 * timing.PV_FACTOR / (cap + 40 * timing.PV_FACTOR))
 
     def test_best_first_within_the_budget_and_dependents_open_after(self):
         ps = [project("low", 500, 10), project("high", 500, 100), project("child", 300, 1000, build=1, after=["low"])]
@@ -77,7 +78,7 @@ class WiderAndLandTaxTests(unittest.TestCase):
         timing.ratio(a)
         timing.ratio(b)
         self.assertAlmostEqual(a["bcr_users"], b["bcr_users"])
-        self.assertAlmostEqual(b["bcr"], 80 * timing.PV_FACTOR / 1000)
+        self.assertAlmostEqual(b["bcr"], 80 * timing.PV_FACTOR / (1000 * timing.interest(2)))
 
     def test_land_tax_bond_is_the_annuity_of_the_yearly_tax_and_rail_beats_brt(self):
         yr, bond = timing.land_tax(10000, 5000, "metro")

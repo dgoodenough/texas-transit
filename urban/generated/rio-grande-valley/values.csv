@@ -1,0 +1,3 @@
+cand_id,line_id,name,order,meets_open,meets_any,trips_alone,trips_added,trips_last,capital_added_musd,opex_musd_yr,added_per_musd
+R001,G01,Colonel Rowe BRT,1,0,1,2431,2431,1990,416.9,9.1,4.06
+R008,G02,Business 83-Hooks BRT,2,1,1,5423,4982,4982,1006.9,30.7,3.07

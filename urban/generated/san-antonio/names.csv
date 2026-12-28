@@ -60,16 +60,6 @@ station,N0058,Military / Whitewood,Military / Whitewood,,cross streets Military 
 station,N0059,Military / Five Palms,Military / Five Palms,,cross streets Military x Five Palms (72 m)
 station,N0060,Carswell / Selfridge,Webster University,,landmark Webster University (228 m)
 station,N0061,Truemper Street,Truemper / Valley Hi,,cross streets Truemper x Valley Hi (83 m)
-station,N0062,Cliffbrier Drive,Cliffbrier / Gallery Ridge,,cross streets Cliffbrier x Gallery Ridge (128 m)
-station,N0063,Dover Ridge / Gallery Ridge,Dover Ridge / Gallery Ridge,,cross streets Dover Ridge x Gallery Ridge (324 m)
-station,N0064,Dover Ridge / Tezel,Dover Ridge / Tezel,,cross streets Dover Ridge x Tezel (365 m)
-station,N0065,Mainland / Oak Island,Mainland / Oak Island,,cross streets Mainland x Oak Island (265 m)
-station,N0066,Mainland Drive,Mainland Drive,,street Mainland Drive (0 m)
-station,N0067,Bandera / Eckhert,Bandera Road / Eckhert,,cross streets Bandera Road x Eckhert (291 m)
-station,N0068,Eckhert Road,Eckhert Road,,street Eckhert Road (0 m)
-station,N0069,Eckhert / Huebner,Eckhert / Huebner,,"nearest streets Eckhert (0 m), Huebner (477 m)"
-station,N0070,Eckhert / Oakdell,Eckhert / Oakdell,,cross streets Eckhert x Oakdell (198 m)
-station,N0071,Fredericksburg / Louis Pasteur,Fredericksburg / Louis Pasteur,,cross streets Fredericksburg x Louis Pasteur (34 m)
 station,N0072,Fredericksburg / Callaghan,Fredericksburg / Callaghan,,cross streets Fredericksburg x Callaghan (268 m)
 station,N0073,Fredericksburg / Crossroads,Fredericksburg / Hillcrest,,cross streets Fredericksburg x Hillcrest (223 m)
 station,N0074,Eland / Vance Jackson,Eland / Vance Jackson,,cross streets Eland x Vance Jackson (361 m)
@@ -88,7 +78,6 @@ station,N0086,Nacogdoches / El Sendero,Nacogdoches / El Sendero,,cross streets N
 station,N0087,O'Connor / Nacogdoches,O'Connor / Nacogdoches,,cross streets O'Connor x Nacogdoches (142 m)
 station,N0088,O'Connor / Stahl,O'Connor / Stahl,,cross streets O'Connor x Stahl (23 m)
 station,N0089,O'Connor / Knoll Creek,O'Connor / Knoll Creek,,cross streets O'Connor x Knoll Creek (430 m)
-station,N0090,Broadway,Broadway,,street Broadway (62 m)
 station,N0091,Fredericksburg Road,Fredericksburg / I-10,,cross streets Fredericksburg x I-10 (134 m)
 station,N0092,Fredericksburg / Huebner,Fredericksburg / Huebner,,cross streets Fredericksburg x Huebner (12 m)
 station,N0093,Wurzbach / Hamilton Wolfe,Fredericksburg / Hamilton Wolfe,,cross streets Fredericksburg x Hamilton Wolfe (262 m)
@@ -216,34 +205,18 @@ station,N0214,Loop 1604 / Redland,Loop 1604 / Redland,,cross streets Loop 1604 x
 station,N0215,Anderson Loop,Anderson Loop,,street Anderson Loop (32 m)
 station,N0216,Loop 1604 / Anderson,Loop 1604 / Anderson,,"nearest streets Loop 1604 (0 m), Anderson (29 m)"
 station,N0217,O'Connor / Classen,O'Connor Road,,street O'Connor Road (0 m)
-station,N0218,La Cantera Parkway,La Cantera / Vance Jackson,,cross streets La Cantera x Vance Jackson (127 m)
-station,N0219,La Cantera / I-10,La Cantera Parkway,,street La Cantera Parkway (0 m)
-station,N0220,La Cantera / Loop 1604,La Cantera / Loop 1604,,"nearest streets La Cantera (0 m), Loop 1604 (1085 m)"
-station,N0221,Loop 1604 / John Peace,Loop 1604 / John Peace,,cross streets Loop 1604 x John Peace (94 m)
-station,N0222,Loop 1604 / Babcock,Loop 1604 / Babcock,,cross streets Loop 1604 x Babcock (106 m)
-station,N0223,Loop 1604 / Kyle Seale,Loop 1604 / Kyle Seale,,cross streets Loop 1604 x Kyle Seale (7 m)
-station,N0224,Loop 1604 / Champions Gate,Loop 1604 / Champions Gate,,cross streets Loop 1604 x Champions Gate (366 m)
-station,N0225,Loop 1604 / Bandera,Loop 1604 / Bandera Road,,cross streets Loop 1604 x Bandera Road (298 m)
-station,N0226,Loop 1604 / Stonefield,Loop 1604 / Stonefield,,cross streets Loop 1604 x Stonefield (238 m)
-station,N0227,Loop 1604 / New Guilbeau,Loop 1604 / New Guilbeau,,cross streets Loop 1604 x New Guilbeau (318 m)
-station,N0228,Bowens Crossing,Bowens Crossing,,street Bowens Crossing (0 m)
-station,N0229,Dover Ridge / Weybridge,Dover Ridge / Weybridge,,cross streets Dover Ridge x Weybridge (161 m)
-line,G01, BRT,Flores-Harry Wurzbach BRT,#8e24aa,"BRT: 27% on Flores, 26% on Harry Wurzbach"
-line,G02,Blanco / Sir Winston - Ingram / Waters Edge BRT,Wurzbach-Loop 410 BRT,#00897b,"BRT: 32% on Wurzbach, 19% on Loop 410"
-line,G03,Rittiman / Fratt - Truemper / Valley Hi BRT,Rittiman-Truemper BRT,#3949ab,"BRT: no street carries most of it, so its two ends"
-line,G04,Cliffbrier / Gallery Ridge - Sunset / Treeline Park BRT,Cliffbrier-Sunset BRT,#c0ca33,"BRT: no street carries most of it, so its two ends"
-line,G05,Fredericksburg / Hillcrest - O'Connor Road BRT,Fredericksburg-O'Connor BRT,#e64a19,"BRT: no street carries most of it, so its two ends"
-line,G06,Rittiman / Fratt - Sunset / Treeline Park BRT,Rittiman-Harry Wurzbach BRT,#546e7a,"BRT: 31% on Rittiman, 31% on Harry Wurzbach"
-line,G07,San Antonio Airport - O'Connor Road BRT,Nacogdoches BRT,#0277bd,BRT: 62% of it on Nacogdoches
+line,G01, BRT,Flores–Airport BRT,#8e24aa,hand fix
+line,G02,Blanco / Sir Winston - Ingram / Waters Edge BRT,Blanco Road–Westover Hills BRT,#00897b,hand fix
+line,G03,Rittiman / Fratt - Truemper / Valley Hi BRT,Rittiman–Lackland BRT,#3949ab,hand fix
+line,G05,Fredericksburg / Hillcrest - O'Connor Road BRT,Fredericksburg–O'Connor BRT,#e64a19,hand fix
 line,G08,Fredericksburg / I-10 - Culebra / Ingram Metro,Red Line,#d32f2f,rail: the next colour
 line,G09,Frio City / Brady - South Texas Medical Center Metro,Blue Line,#1565c0,rail: the next colour
 line,G10,Clark / Hot Wells - Flores / Southcross BRT,Southcross BRT,#558b2f,BRT: 86% of it on Southcross
 line,G11,Bandera / Loop 410 - Clark / Hot Wells Metro,Green Line,#2e7d32,rail: the next colour
 line,G12,UTSA - Sunset / Treeline Park Metro,Orange Line,#ef6c00,rail: the next colour
-line,G13,Sonterra Boulevard - Harry Wurzbach Road BRT,Blanco Road-Broadway BRT,#ad1457,"BRT: 42% on Blanco Road, 18% on Broadway"
+line,G13,Sonterra Boulevard - Harry Wurzbach Road BRT,Stone Oak–Alamo Heights BRT,#ad1457,hand fix
 line,G14,Blanco / Sir Winston - Cliffbrier / Gallery Ridge Metro,Purple Line,#6a1b9a,rail: the next colour
-line,G15,Vance Jackson / Fredericksburg - Wilderness Oak / Bulverde Green BRT,Blanco Road-US-281 BRT,#00838f,"BRT: 38% on Blanco Road, 12% on US-281"
-line,G16,Schertz / Savannah - Conrads / I-35 BRT,I-35 BRT,#5d4037,BRT: 70% of it on I-35
+line,G15,Vance Jackson / Fredericksburg - Wilderness Oak / Bulverde Green BRT,Fredericksburg–Stone Oak BRT,#00838f,hand fix
+line,G16,Schertz / Savannah - Conrads / I-35 BRT,Schertz–New Braunfels BRT,#5d4037,hand fix
 line,G17,Glen Haven / Glen Mont - O'Connor Road BRT,O'Connor BRT,#6a1b9a,BRT: 83% of it on O'Connor
 line,G18,Sonterra Boulevard - O'Connor Road BRT,Loop 1604 BRT,#ef6c00,BRT: 76% of it on Loop 1604
-line,G19,La Cantera / Vance Jackson - Cliffbrier / Gallery Ridge BRT,Loop 1604 to La Cantera Parkway BRT,#2e7d32,"BRT: 57% of it on Loop 1604; another line has the name, so its far end"

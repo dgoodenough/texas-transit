@@ -5,51 +5,49 @@
  "pop": 1291798.0,
  "jobs": 448727.0,
  "budget_musd": 11935,
- "capital_musd": 1865.266788588564,
- "opex_new_musd": 49.19957065413834,
- "lines": 3,
+ "capital_musd": 1423.7860630359562,
+ "opex_new_musd": 39.8,
+ "lines": 2,
  "by_mode": {
   "brt": {
-   "lines": 3,
-   "km": 56.701254603208,
-   "capital_musd": 1956.037638096239
+   "lines": 2,
+   "km": 43.91320073834459,
+   "capital_musd": 1423.7860630359562
   }
  },
  "stations_new": 39,
  "existing_lines": 0,
- "pop_800m": 0.06996991789738025,
+ "pop_800m": 0.0582418094002159,
  "pop_800m_today": 0.0,
  "trips_today": 0.0,
- "trips": 6117.391358062061,
- "boardings": 6352.991397896958,
- "jobs_45": 8246.248717285027,
+ "trips": 5008.942662584766,
+ "boardings": 5143.072038418906,
+ "jobs_45": 6362.488162187661,
  "jobs_45_today": null,
  "asc": -0.0108,
  "asc_note": "set from the registry (asc -0.011; DFW +0.430): DFW's constant +0.4296 + 0.547 x ln(ACS 2020-24 transit share 0.30%, McAllen's and Brownsville-Harlingen's weighted by people / DFW's 0.67%); slope fitted on Houston (study/urban_metros.py); with a policy package on top (growth.tod, growth.capture)",
  "minutes": 4.155502963066101,
- "feeder_boardings": 1728.7330870131366,
- "feeder_boardings_today": 0.0,
- "feeder_opex_musd": 3.1117195566236457,
  "commutes": 327664.1537644262,
- "share": 0.004913078872296651,
+ "share": 0.004022847146383419,
  "future": {
   "2050": {
-   "trips": 10875.813831640153,
+   "trips": 7412.8884493317755,
    "trips_today_lines": 0.0,
-   "pop": 1648327.8933283272,
-   "jobs": 545608.7051587612,
-   "share": 0.007183732412129989,
+   "pop": 1479872.7689821438,
+   "jobs": 491707.3941650139,
+   "share": 0.005433133776430166,
    "share_today_lines": 0.0,
-   "feeder_opex_musd": 5.448190991616095
+   "feeder_opex_musd": 0.0
   },
   "2100": {
-   "trips": 17721.16535585219,
+   "trips": 8314.297536132455,
    "trips_today_lines": 0.0,
-   "pop": 1995812.5624139584,
-   "jobs": 660136.4609268821,
-   "share": 0.009674493346684606,
+   "pop": 1486383.1173828342,
+   "jobs": 493886.6435714832,
+   "share": 0.006066915603028502,
    "share_today_lines": 0.0,
-   "feeder_opex_musd": 8.992873439677362
+   "feeder_opex_musd": 0.0
   }
- }
+ },
+ "valued": "study/metro_values.py"
 }

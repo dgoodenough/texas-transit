@@ -190,16 +190,16 @@ station,N0178,I-35 / Windy Hill,I-35 / Windy Hill,,cross streets I-35 x Windy Hi
 station,N0179,I-35 / Loop 4,I-35 / Loop 4,,"nearest streets I-35 (0 m), Loop 4 (446 m)"
 station,N0180,Hillside Terrace / I-35,Hillside Terrace / I-35,,cross streets Hillside Terrace x I-35 (386 m)
 line,m150_550,550-Metro Rail Red Line,MetroRail Red Line,#E2231A,today's line
-line,G01,Nuckols Crossing / Teri - Cameron / Saint John's BRT,I-35-San Jacinto BRT,#8e24aa,"BRT: 36% on I-35, 15% on San Jacinto"
+line,G01,Nuckols Crossing / Teri - Cameron / Saint John's BRT,Southeast Austin–St. Johns BRT,#8e24aa,hand fix
 line,G02,Downtown Austin - McNeil / Deep Wood Rail,Round Rock Line,#4e342e,"regional rail: its outer end, Round Rock"
-line,G03,Lamar / 45th Street - Gattis School / Lawnmont BRT,I-35 BRT,#00897b,BRT: 64% of it on I-35
+line,G03,Lamar / 45th Street - Gattis School / Lawnmont BRT,Rosedale–Round Rock BRT,#00897b,hand fix
 line,G04,Hunters Chase / Research - Clawson / Southridge Metro,Blue Line,#1565c0,rail: the next colour
 line,G05,US-290 - Yager / Thompkins Metro,Green Line,#2e7d32,rail: the next colour
 line,G06,Research / Great Hills - Robert S Light Boulevard Metro,Orange Line,#ef6c00,rail: the next colour
-line,G07,Austin-Bergstrom Airport - I-35 / Oltorf BRT,Riverside-Presidential BRT,#3949ab,"BRT: 29% on Riverside, 19% on Presidential"
-line,G08,Hunters Chase / Research - SH-130 / Chris Kelley BRT,McNeil-Gattis School BRT,#c0ca33,"BRT: 41% on McNeil, 39% on Gattis School"
-line,G09,Rundberg / Northgate - Sunrise / Old Settlers BRT,Northgate-Old Settlers Boulevard BRT,#e64a19,"BRT: no street carries most of it, so its two ends"
+line,G07,Austin-Bergstrom Airport - I-35 / Oltorf BRT,Airport–South Congress BRT,#3949ab,hand fix
+line,G08,Hunters Chase / Research - SH-130 / Chris Kelley BRT,Jollyville–Hutto BRT,#c0ca33,hand fix
+line,G09,Rundberg / Northgate - Sunrise / Old Settlers BRT,North Austin–Round Rock BRT,#e64a19,hand fix
 line,G10,Riata Trace Parkway - Vargas / Riverside Metro,Purple Line,#6a1b9a,rail: the next colour
 line,G11,Downtown Austin - US-183 Rail,Leander Line,#37474f,"regional rail: its outer end, Leander"
-line,G12,Gattis School / Lawnmont - Austin / Leander BRT,Mays-I-35 BRT,#546e7a,"BRT: 28% on Mays, 24% on I-35"
-line,G13,Texas State University - Robert S Light Boulevard BRT,I-35 to Sessom BRT,#0277bd,"BRT: 84% of it on I-35; another line has the name, so its far end"
+line,G12,Gattis School / Lawnmont - Austin / Leander BRT,Round Rock–Georgetown BRT,#546e7a,hand fix
+line,G13,Texas State University - Robert S Light Boulevard BRT,San Marcos–Buda BRT,#0277bd,hand fix
