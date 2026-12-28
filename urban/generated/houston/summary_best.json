@@ -1,0 +1,63 @@
+{
+ "id": "houston",
+ "name": "Houston-Pasadena-The Woodlands, TX",
+ "texas_pop": 7149642,
+ "pop": 7149642.0,
+ "jobs": 3347878.0,
+ "budget_musd": 165129,
+ "capital_musd": 65029.605652171005,
+ "opex_new_musd": 1409.5,
+ "lines": 29,
+ "by_mode": {
+  "brt": {
+   "lines": 18,
+   "km": 449.1424482768766,
+   "capital_musd": 14181.246806489173
+  },
+  "metro": {
+   "lines": 7,
+   "km": 254.96981315688424,
+   "capital_musd": 40867.51334849178
+  },
+  "commuter": {
+   "lines": 4,
+   "km": 241.70097157230984,
+   "capital_musd": 9980.84549719005
+  }
+ },
+ "stations_new": 462,
+ "existing_lines": 4,
+ "pop_800m": 0.18443384997458614,
+ "pop_800m_today": 0.019600701685482995,
+ "trips_today": 66016.2278092909,
+ "trips": 371629.9467472686,
+ "boardings": 469321.43929631705,
+ "jobs_45": 97599.91396584747,
+ "jobs_45_today": 23428.019035580506,
+ "asc": 0.875,
+ "asc_note": "calibrated here (asc +0.875; DFW +0.430): today's lines carry 43,920 weekday boardings (NTD 2024 average typical weekday, 60008 LR 42,946 + 60008 RB 974); with a policy package on top (growth.tod, growth.capture, access.feeder, access.micromobility, access.kiss_ride, access.walk_max_m, access.walk_circuity, access.pnr_min_km, access.pnr_suburban, ridership.parking_policy)",
+ "minutes": 111.50062111616134,
+ "commutes": 2383979.7416098914,
+ "share": 0.04102272880101482,
+ "future": {
+  "2050": {
+   "trips": 770047.5087672739,
+   "trips_today_lines": 174300.34887850282,
+   "pop": 11381911.424826546,
+   "jobs": 5102357.131169016,
+   "share": 0.05577378695322971,
+   "share_today_lines": 0.012624403577106117,
+   "feeder_opex_musd": 863.4499887382716
+  },
+  "2100": {
+   "trips": 1387837.186136746,
+   "trips_today_lines": 248896.76345155796,
+   "pop": 17333923.04492998,
+   "jobs": 7772293.959507139,
+   "share": 0.06598918556248562,
+   "share_today_lines": 0.011834597655526873,
+   "feeder_opex_musd": 1147.08763457534
+  }
+ },
+ "valued": "study/metro_values.py"
+}

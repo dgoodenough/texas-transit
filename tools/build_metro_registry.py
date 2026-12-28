@@ -183,10 +183,10 @@ def places():
     return out
 
 
-def county_trend():
-    """{county_fips: {year: population}} from data/zones/county_growth.csv."""
+def county_trend(name="county_growth.csv"):
+    """{county_fips: {year: population}} from data/zones/county_growth.csv (or county_growth_best.csv)."""
     out = {}
-    with open(os.path.join(ROOT, "data", "zones", "county_growth.csv"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "data", "zones", name), encoding="utf-8") as f:
         for r in csv.DictReader(f):
             out[r["county_fips"]] = {int(k[4:]): float(v) for k, v in r.items() if k.startswith("pop_")}
     return out

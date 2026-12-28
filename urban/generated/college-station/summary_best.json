@@ -1,0 +1,53 @@
+{
+ "id": "college-station",
+ "name": "College Station-Bryan, TX",
+ "texas_pop": 268248,
+ "pop": 268248.0,
+ "jobs": 128204.0,
+ "budget_musd": 2478,
+ "capital_musd": 962.858141630973,
+ "opex_new_musd": 27.8,
+ "lines": 2,
+ "by_mode": {
+  "brt": {
+   "lines": 2,
+   "km": 28.761938054365764,
+   "capital_musd": 962.858141630973
+  }
+ },
+ "stations_new": 19,
+ "existing_lines": 0,
+ "pop_800m": 0.19943671919300593,
+ "pop_800m_today": 0.0,
+ "trips_today": 0.0,
+ "trips": 11183.285802532026,
+ "boardings": 11183.285802532026,
+ "jobs_45": 9472.556431592766,
+ "jobs_45_today": null,
+ "asc": 0.8876,
+ "asc_note": "set from the registry (asc +0.888; DFW +0.430): DFW's constant +0.4296 + 0.547 x ln(ACS 2020-24 transit share 1.54% / DFW's 0.67%); slope fitted on Houston (study/urban_metros.py); with a policy package on top (growth.tod, growth.capture)",
+ "minutes": 0.047285012404123944,
+ "commutes": 91292.37648246279,
+ "share": 0.032236754715220785,
+ "future": {
+  "2050": {
+   "trips": 20311.537669918045,
+   "trips_today_lines": 0.0,
+   "pop": 397066.28778344824,
+   "jobs": 180622.69305205083,
+   "share": 0.04155793463398424,
+   "share_today_lines": 0.0,
+   "feeder_opex_musd": 0.0
+  },
+  "2100": {
+   "trips": 36082.09234472693,
+   "trips_today_lines": 0.0,
+   "pop": 558950.4665051654,
+   "jobs": 254259.3542387552,
+   "share": 0.052444293633101324,
+   "share_today_lines": 0.0,
+   "feeder_opex_musd": 0.0
+  }
+ },
+ "valued": "study/metro_values.py"
+}

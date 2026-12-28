@@ -1,0 +1,53 @@
+{
+ "id": "laredo",
+ "name": "Laredo, TX",
+ "texas_pop": 267114,
+ "pop": 267114.0,
+ "jobs": 100368.0,
+ "budget_musd": 2468,
+ "capital_musd": 426.8052726376167,
+ "opex_new_musd": 12.1,
+ "lines": 1,
+ "by_mode": {
+  "brt": {
+   "lines": 1,
+   "km": 12.62684242125389,
+   "capital_musd": 426.8052726376167
+  }
+ },
+ "stations_new": 9,
+ "existing_lines": 0,
+ "pop_800m": 0.11679883531727485,
+ "pop_800m_today": 0.0,
+ "trips_today": 0.0,
+ "trips": 4053.4519761290985,
+ "boardings": 4053.4519761290976,
+ "jobs_45": 3461.7662975786916,
+ "jobs_45_today": null,
+ "asc": 0.4714,
+ "asc_note": "set from the registry (asc +0.471; DFW +0.430): DFW's constant +0.4296 + 0.547 x ln(ACS 2020-24 transit share 0.72% / DFW's 0.67%); slope fitted on Houston (study/urban_metros.py); with a policy package on top (growth.tod, growth.capture)",
+ "minutes": 0.021775396664937337,
+ "commutes": 76906.5177098689,
+ "share": 0.013870058354210775,
+ "future": {
+  "2050": {
+   "trips": 6055.648954776665,
+   "trips_today_lines": 0.0,
+   "pop": 336005.7687855573,
+   "jobs": 115158.11549772749,
+   "share": 0.018059872019663865,
+   "share_today_lines": 0.0,
+   "feeder_opex_musd": 0.0
+  },
+  "2100": {
+   "trips": 8415.067327150346,
+   "trips_today_lines": 0.0,
+   "pop": 382904.53957277816,
+   "jobs": 131228.48704659025,
+   "share": 0.02202307712186245,
+   "share_today_lines": 0.0,
+   "feeder_opex_musd": 0.0
+  }
+ },
+ "valued": "study/metro_values.py"
+}

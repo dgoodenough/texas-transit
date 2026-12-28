@@ -1,0 +1,30 @@
+cand_id,line_id,name,order,trips_added,capital_added_musd,opex_musd_yr
+R079,G01,Gessner-San Felipe BRT,1,28709,616.4,18.0
+R218,G02,Gessner-Sam Houston BRT,2,19974,709.7,15.4
+R237,G04,Barryknoll-Fertitta Center BRT,3,20571,1037.4,22.5
+R334,G05,Blue Line,4,98319,6790.4,155.0
+Q794,G10,Atascocita Line,5,16944,2193.5,25.5
+Q784,G11,Kingwood Line,6,16523,2426.3,36.9
+R279,G12,Dallas-Cherry Brook BRT,7,12675,867.9,22.1
+R216,G07,Southwest Freeway-Lexington BRT,8,11826,836.1,19.2
+R462,G03,Lexington-Airport BRT,9,7295,500.3,13.9
+R385,G15,Orange Line,10,71283,6495.5,159.3
+R366,G17,Gold Line,11,70308,6664.3,174.0
+R056,G19,Teal Line,12,19929,3157.4,90.1
+R059,G20,Brown Line,13,54161,7619.1,147.3
+Q783,G23,Conroe Line,14,17949,3154.8,54.0
+R140,G25,Pink Line,15,30995,5320.4,87.4
+R026,G26,Lime Line,16,38075,4820.4,114.9
+R306,G27,Galveston Road-SH-3 BRT,17,6494,1087.6,23.9
+R652,G29,Broadway BRT,18,5051,934.1,20.3
+R635,G09,Grogans Mill-Holzwarth BRT,19,12955,986.9,28.5
+R637,G06,Cypress Creek-Fallbrook BRT,20,14585,996.7,22.1
+R001,G13,Sam Houston BRT,21,10912,987.9,21.7
+R312,G16,Will Clayton-Sam Houston BRT,22,8675,659.0,20.1
+R511,G08,Jones-Gessner BRT,23,10279,798.8,17.2
+R018,G21,Terminal-Northpark Drive BRT,24,3392,529.8,12.4
+R402,G24,Rayford-Grogans Mill BRT,25,2830,267.6,8.7
+R622,G14,Colonial-Highway Boulevard BRT,26,5157,450.2,9.5
+R698,G30,Aliana Trace Drive-Highway Boulevard BRT,27,4690,1004.2,24.2
+Q742,G18,Cypress Line,28,13695,2206.2,25.8
+R310,G28,Fairmont-Bay Area BRT,29,5989,910.6,19.6

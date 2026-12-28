@@ -17,7 +17,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from texas import hsr, intercity  # noqa: E402
+from texas import case, hsr, intercity  # noqa: E402
 
 LOCAL_KM = 2.0     # a metro station this close to the high-speed one is its connection
 DRIVE_CIRCUITY, DRIVE_KMH = 1.25, 100.0   # the car comparison: road km per straight km, average speed
@@ -119,7 +119,7 @@ def plan(d, a, b, year, scen):
 
 
 def main():
-    T = json.load(open(os.path.join(ROOT, "docs", "data", "timeline.json"), encoding="utf-8"))
+    T = json.load(open(case.named(os.path.join(ROOT, "docs", "data", "timeline.json")), encoding="utf-8"))
     p = intercity.load_params()["hsr"]
     used = {s for _, chain in hsr.CORRIDORS.values() for s in chain}
     stations = {s: v for s, v in hsr.STATIONS.items() if s in used}
@@ -151,7 +151,7 @@ def main():
                 r = plan(data, a, b, y, key)
                 row[f"{key}_{y}"] = None if r is None else [round(r[0]), r[1], round(r[2]), round(r[3])]
         data["examples"].append(row)
-    out = os.path.join(ROOT, "docs", "data", "intercity.json")
+    out = case.named(os.path.join(ROOT, "docs", "data", "intercity.json"))
     with open(out, "w", encoding="utf-8") as f:
         json.dump(data, f, separators=(",", ":"))
     print(f"wrote {out}: {len(stations)} stations, {len(data['local'])} with a metro connection")

@@ -210,8 +210,18 @@ def readme_block(T):
               f"{name} {s['future']['2100']['share']:.1%}" for name, s in
               ((n, json.load(open(os.path.join(ROOT, "urban", "generated", m, "summary.json"), encoding="utf-8")))
                for m, n in (("houston", "Houston"), ("san-antonio", "San Antonio"), ("austin", "Austin"), ("el-paso", "El Paso")))) + ".",
-          "", R_END]
+          best_line(), "", R_END]
     return "\n".join(L)
+
+
+def best_line():
+    import best_case
+    f = dict(best_case.facts(best_case.load(True)))
+    return (f"- **Best case**, if every county keeps growing on its own trend ({f['Texans, 2100']} Texans in 2100): "
+            f"{f['New daily metro trips, 2100, Dallas-Fort Worth included']} daily metro trips and "
+            f"{f['Intercity trips a year, 2100']} intercity trips a year in 2100; Dallas-Houston returns "
+            f"{f['Dallas-Houston, back per dollar']} per dollar; {f['Projects that return what they cost']} projects pay for themselves. "
+            "It's the Growth switch on the site; [`study/best_case.md`](study/best_case.md) compares the two.")
 
 
 def write_readme(T):

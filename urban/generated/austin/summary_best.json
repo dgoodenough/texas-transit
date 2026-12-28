@@ -1,0 +1,63 @@
+{
+ "id": "austin",
+ "name": "Austin-Round Rock-San Marcos, TX",
+ "texas_pop": 2283371,
+ "pop": 2283371.0,
+ "jobs": 1303090.0,
+ "budget_musd": 52737,
+ "capital_musd": 30574.04678018758,
+ "opex_new_musd": 695.6,
+ "lines": 13,
+ "by_mode": {
+  "brt": {
+   "lines": 7,
+   "km": 148.35681680003057,
+   "capital_musd": 5038.704504000916
+  },
+  "commuter": {
+   "lines": 2,
+   "km": 87.06276995294206,
+   "capital_musd": 2267.532095212918
+  },
+  "metro": {
+   "lines": 4,
+   "km": 131.9143155572716,
+   "capital_musd": 23267.81018097374
+  }
+ },
+ "stations_new": 180,
+ "existing_lines": 1,
+ "pop_800m": 0.1958542873672303,
+ "pop_800m_today": 0.014525891762661433,
+ "trips_today": 29669.694056549935,
+ "trips": 238600.9288252476,
+ "boardings": 270709.02975241037,
+ "jobs_45": 120579.76080499755,
+ "jobs_45_today": 7749.742393050376,
+ "asc": 0.6842,
+ "asc_note": "set from the registry (asc +0.684; DFW +0.430): DFW's constant +0.4296 + 0.547 x ln(ACS 2020-24 transit share 1.06% / DFW's 0.67%); slope fitted on Houston (study/urban_metros.py); with a policy package on top (growth.tod, growth.capture, access.feeder, access.micromobility, access.kiss_ride, access.walk_max_m, access.walk_circuity, access.pnr_min_km, access.pnr_suburban, ridership.parking_policy)",
+ "minutes": 9.058178989092509,
+ "commutes": 927913.1920262427,
+ "share": 0.06766766401369524,
+ "future": {
+  "2050": {
+   "trips": 609872.1323119211,
+   "trips_today_lines": 67874.52487241161,
+   "pop": 4630696.636282863,
+   "jobs": 2450226.8584444476,
+   "share": 0.0919847768674351,
+   "share_today_lines": 0.010237265640756868,
+   "feeder_opex_musd": 354.01408069484756
+  },
+  "2100": {
+   "trips": 1313617.9772466645,
+   "trips_today_lines": 133951.0382580709,
+   "pop": 8659731.192802373,
+   "jobs": 4582622.544150358,
+   "share": 0.10593475396750497,
+   "share_today_lines": 0.010802280820869163,
+   "feeder_opex_musd": 485.4321513700286
+  }
+ },
+ "valued": "study/metro_values.py"
+}

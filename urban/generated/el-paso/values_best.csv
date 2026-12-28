@@ -1,0 +1,7 @@
+cand_id,line_id,name,order,trips_added,capital_added_musd,opex_musd_yr
+R005,G01,Mesa BRT,1,10345,362.2,10.5
+R002,G05,Red Line,2,52126,4966.4,88.9
+R014,G02,Rojas BRT,3,5970,334.0,9.0
+S018,G03,Gateway-Zaragoza BRT,4,9893,873.4,25.6
+R012,G04,University Medical Center-East-Rushing BRT,5,5447,664.5,27.5
+R016,G06,Joe Battle-Rojas BRT,6,1760,350.4,12.3

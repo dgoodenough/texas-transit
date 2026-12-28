@@ -1,0 +1,53 @@
+{
+ "id": "rio-grande-valley",
+ "name": "Rio Grande Valley (McAllen-Edinburg-Mission and Brownsville-Harlingen), TX",
+ "texas_pop": 1291798,
+ "pop": 1291798.0,
+ "jobs": 448727.0,
+ "budget_musd": 11935,
+ "capital_musd": 1423.7860630359562,
+ "opex_new_musd": 39.8,
+ "lines": 2,
+ "by_mode": {
+  "brt": {
+   "lines": 2,
+   "km": 43.91320073834459,
+   "capital_musd": 1423.7860630359562
+  }
+ },
+ "stations_new": 39,
+ "existing_lines": 0,
+ "pop_800m": 0.0582418094002159,
+ "pop_800m_today": 0.0,
+ "trips_today": 0.0,
+ "trips": 5008.942662584766,
+ "boardings": 5143.072038418906,
+ "jobs_45": 6362.488162187661,
+ "jobs_45_today": null,
+ "asc": -0.0108,
+ "asc_note": "set from the registry (asc -0.011; DFW +0.430): DFW's constant +0.4296 + 0.547 x ln(ACS 2020-24 transit share 0.30%, McAllen's and Brownsville-Harlingen's weighted by people / DFW's 0.67%); slope fitted on Houston (study/urban_metros.py); with a policy package on top (growth.tod, growth.capture)",
+ "minutes": 4.155502963066101,
+ "commutes": 327664.1537644262,
+ "share": 0.004022847146383419,
+ "future": {
+  "2050": {
+   "trips": 9497.02493992139,
+   "trips_today_lines": 0.0,
+   "pop": 1648133.5470341414,
+   "jobs": 540801.5646917032,
+   "share": 0.006328769985670012,
+   "share_today_lines": 0.0,
+   "feeder_opex_musd": 0.0
+  },
+  "2100": {
+   "trips": 16516.82083684366,
+   "trips_today_lines": 0.0,
+   "pop": 1995412.9824704975,
+   "jobs": 654777.0303327544,
+   "share": 0.00909081238237995,
+   "share_today_lines": 0.0,
+   "feeder_opex_musd": 0.0
+  }
+ },
+ "valued": "study/metro_values.py"
+}

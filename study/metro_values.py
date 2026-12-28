@@ -3,6 +3,9 @@
     python study/metro_values.py [ids] [--procs N]      -> urban/generated/<id>/values.csv, and summary.json's runs
     python study/metro_values.py --prune [ids]          -> also adds the lines not worth keeping to urban/drop_lines.json
 
+    python study/metro_values.py --best [ids]           -> values_best.csv and summary_best.json: the same lines, order and
+                                                           costs, with riders on the best case's growth (texas/case.py)
+
 The networks are the generator's (urban/generated/); this doesn't redraw them. For each metro, with the metro's growth
 from urban/metros.json:
 
@@ -195,6 +198,59 @@ def build_order(new, today, meet, value):
     return out
 
 
+def futures(mt, cfg, plain, ctx, net, base):
+    """{year: the finished network's riders, and today's lines' under the same growth} for um.FUTURE."""
+    from metro import model
+    fut, oc = {}, cfg["operating"]
+    for y in um.FUTURE:
+        g = model.run_future(ctx, net, y)
+        e = model.run_future(ctx, base, y) if base.lines else {}
+        z = ctx.year_inputs(net, y)[0]
+        buses = evaluate.feeder_bus_hours(cfg, z, y) - evaluate.feeder_bus_hours(plain, z, y)
+        commutes = float(cfg["demand"]["total_commutes"]) * cfg["ridership"]["telework"] * g["jobs"] / float(mt.jobs.sum())
+        fut[str(y)] = {"trips": g["daily_trips"], "trips_today_lines": e.get("daily_trips", 0.0), "pop": g["pop"],
+                       "jobs": g["jobs"], "share": g["transit_commuters"] / commutes,
+                       "share_today_lines": e.get("transit_commuters", 0.0) / commutes,
+                       "feeder_opex_musd": max(buses, 0.0) * oc["feeder_usd_per_bus_hour"] / 1e6}
+    return fut
+
+
+def best_case(m, trend, procs):
+    """The metro's lines in the order and at the cost values.csv has, with riders on the best case's growth."""
+    import build_metro_registry as registry
+    from metro import model, output
+    mid, d = m["id"], os.path.join(GEN, m["id"])
+    with open(os.path.join(d, "summary.json"), encoding="utf-8") as f:
+        s = json.load(f)
+    rows = um.read_csv(os.path.join(d, "values.csv")) if os.path.exists(os.path.join(d, "values.csv")) else []
+    if rows:
+        tables = read(mid)
+        new = {r["line_id"] for r in rows}
+        today = {r["line_id"] for r in tables["lines.csv"]} - new
+        mt, cfg, plain, ctx = setup({**m, "growth": registry.growth(m["county_fips"], trend, mid)})
+        with model.projection(mt):
+            net = model.all_open(output.load_net(tables, cfg, "generated"))
+            base = output.load_net({k: ([r for r in v if r.get("line_id") in today] if k.startswith("line") else v)
+                                    for k, v in tables.items()}, cfg, "existing")
+            _P.update(ctx=ctx, net=net, today=today, inputs=ctx.year_inputs(net, YEAR))
+            order = [r["line_id"] for r in sorted(rows, key=lambda r: int(r["order"]))]
+            steps = runs([frozenset(order[:i]) for i in range(len(order) + 1)], procs)
+            s["future"] = futures(mt, cfg, plain, ctx, net, base)
+        adds = {l: steps[i + 1] - steps[i] for i, l in enumerate(order)}
+        keep = ("cand_id", "line_id", "name", "order", "trips_added", "capital_added_musd", "opex_musd_yr")
+        with open(os.path.join(d, "values_best.csv"), "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=keep, lineterminator="\n")
+            w.writeheader()
+            w.writerows({**{k: r[k] for k in keep}, "trips_added": round(adds[r["line_id"]])} for r in rows)
+        print(f"{mid}: {s['future']['2050']['trips']:,.0f} trips in 2050, {s['future']['2100']['trips']:,.0f} in 2100", flush=True)
+    else:   # no lines: only its people, for its share of the budget
+        g = registry.growth(m["county_fips"], trend, mid)["regional_pop"]
+        for y, v in (s.get("future") or {}).items():
+            v["pop"] = v["pop"] * g[y] / m["growth"]["regional_pop"][y]
+    with open(os.path.join(d, "summary_best.json"), "w", encoding="utf-8") as f:
+        json.dump(s, f, indent=1)
+
+
 def metro(m, procs, pruning=False):
     from metro import model, output
     mid = m["id"]
@@ -243,18 +299,7 @@ def metro(m, procs, pruning=False):
         adds = {l: steps[i + 1] - steps[i] for i, l in enumerate(order)}
         r26 = model.run_today(ctx, net, base if base.lines else net)
         e26 = model.run_today(ctx, base, base, want_loads=False) if base.lines else None
-        fut = {}
-        for y in um.FUTURE:
-            g = model.run_future(ctx, net, y)
-            e = model.run_future(ctx, base, y) if base.lines else {}
-            z = ctx.year_inputs(net, y)[0]
-            buses = evaluate.feeder_bus_hours(cfg, z, y) - evaluate.feeder_bus_hours(plain, z, y)
-            commutes = float(cfg["demand"]["total_commutes"]) * cfg["ridership"]["telework"] * g["jobs"] / float(mt.jobs.sum())
-            oc = cfg["operating"]
-            fut[str(y)] = {"trips": g["daily_trips"], "trips_today_lines": e.get("daily_trips", 0.0), "pop": g["pop"],
-                           "jobs": g["jobs"], "share": g["transit_commuters"] / commutes,
-                           "share_today_lines": e.get("transit_commuters", 0.0) / commutes,
-                           "feeder_opex_musd": max(buses, 0.0) * oc["feeder_usd_per_bus_hour"] / 1e6}
+        fut = futures(mt, cfg, plain, ctx, net, base)
     out = []
     name = {r["line_id"]: r["name"] for r in tables["lines.csv"]}
     for i, l in enumerate(order):
@@ -292,12 +337,16 @@ def metro(m, procs, pruning=False):
 if __name__ == "__main__":
     args = sys.argv[1:]
     procs = 4
-    pruning = "--prune" in args
-    args = [a for a in args if a != "--prune"]
+    pruning, best = "--prune" in args, "--best" in args
+    args = [a for a in args if a not in ("--prune", "--best")]
     if "--procs" in args:
         k = args.index("--procs")
         procs = int(args[k + 1])
         args = args[:k] + args[k + 2:]
+    if best:
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import build_metro_registry
+        trend = build_metro_registry.county_trend("county_growth_best.csv")
     for m in um.load_registry()["metros"]:
         if (not args or m["id"] in args) and os.path.exists(os.path.join(GEN, m["id"], "lines.csv")):
-            metro(m, procs, pruning)
+            best_case(m, trend, procs) if best else metro(m, procs, pruning)
