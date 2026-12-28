@@ -66,13 +66,16 @@ class CostTests(unittest.TestCase):
 
 
 class LineTests(unittest.TestCase):
-    def test_every_line_meets_an_open_one_once_its_metro_has_a_network(self):
+    def test_a_line_opens_on_its_own_only_when_no_other_could_join_what_is_open(self):
+        import metro_values
         for mid in {p["metro"] for p in timing.urban_projects()}:
-            v = sorted(rows("urban", "generated", mid, "values.csv"), key=lambda r: int(r["order"]))
-            for r in v[1:]:
-                if r["meets_any"] == "1" and r["meets_open"] == "0":
-                    left = [q for q in v if int(q["order"]) > int(r["order"]) and q["meets_open"] == "1"]
-                    self.fail(f"{mid}: {r['name']} opens before it meets anything" if left else f"{mid}: {r['name']}")
+            tables = {t: rows("urban", "generated", mid, t) for t in ("stations.csv", "line_stops.csv")}
+            meet = metro_values.meets(tables)
+            v = [r["line_id"] for r in sorted(rows("urban", "generated", mid, "values.csv"), key=lambda r: int(r["order"]))]
+            for i, lid in enumerate(v):
+                before = set(meet) - set(v[i:])
+                if before and not meet[lid] & before:
+                    self.assertFalse([l for l in v[i:] if meet[l] & before], f"{mid}: {lid} opens before it meets anything")
 
     def test_lines_taken_out_stay_out(self):
         with open(os.path.join(ROOT, "urban", "drop_lines.json"), encoding="utf-8") as f:

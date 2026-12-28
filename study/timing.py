@@ -239,11 +239,14 @@ def urban_projects():
     out = []
     for m in reg["metros"]:
         d = os.path.join(URBAN_GENERATED, m["id"])
-        s = json.load(open(os.path.join(d, "summary.json"), encoding="utf-8"))
+        with open(os.path.join(d, "summary.json"), encoding="utf-8") as f:
+            s = json.load(f)
         cpath = os.path.join(d, "candidates.csv")
         if not os.path.exists(cpath):   # no corridor dense enough for a candidate (study/urban_metros.md)
             continue
         rows = [r for r in csv.DictReader(open(cpath, encoding="utf-8")) if r["status"] == "chosen"]
+        if not rows:
+            continue
         with open(os.path.join(d, "values.csv"), encoding="utf-8") as f:
             val = {r["cand_id"]: r for r in csv.DictReader(f)}
         with open(os.path.join(d, "lines.csv"), encoding="utf-8") as f:
