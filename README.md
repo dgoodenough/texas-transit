@@ -127,6 +127,7 @@ The December 2026 review ([`study/review.md`](study/review.md)) lists what was c
 | `study/metro_potential.md`, `study/houston_policies.md` | How much of DFW's transit share each metro's layout allows. Build-out mode (DFW Transit's generator, `--buildout`) lets Austin and San Antonio grow networks their layout can carry: with DFW's policies, 5.2% and 4.2% of commutes on today's land use, against DFW's 3.2% under the same treatment. The plan uses it for those two metros |
 | `study/hsr_buildout.md` | What it would take to build every high-speed corridor: a cabinet session (five memos in `study/cabinet/`: finance, infrastructure costs, land use and demand, network design and the line router, and an audit of the model) and a phased plan of work. The people are personas. Its opening section, "Where the plan stands", is generated from the model |
 | `study/decade_review.md` | The Auditor's gates applied decade by decade (observed riders, once there are any, go in `data/observed/ridership.csv`) |
+| `study/highway_cutover.md` | Metro lines against widening a freeway: a lane that keeps its relief beats most of them, a typical one that fills with new traffic loses to all of them |
 | `study/router.md` | How the generated metro networks read to a rider |
 | `study/second_session.md`, `study/third_session.md` | The cabinet back with the metros' transit planners, reviewing the whole plan. In the second, everyone files a fight, a big swing and a number they don't believe, and the governor answers all 26 items (adopt, test or reject) |
 
@@ -167,6 +168,7 @@ python tools/build_dfw.py       # only if DFW's plan changed
 python study/timing.py
 python study/decade_review.py
 python study/plan_record.py
+python study/highway_cutover.py
 python tools/build_site.py
 python tools/build_metro_maps.py
 python tools/build_state_map.py
