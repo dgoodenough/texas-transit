@@ -186,7 +186,7 @@ a{color:var(--metro)}
 
 <section aria-labelledby="wit-h">
   <h2 id="wit-h">What it takes to build the whole map</h2>
-  <p id="wit-intro">The branch corridors (Oklahoma City, Laredo, the Valley, the Gulf to Corpus Christi, Abilene, Lubbock and Amarillo, El Paso) fail a benefit-cost test on their own; the cabinet's plan (<a href="https://github.com/dgoodenough/texas-transit/blob/main/study/hsr_buildout.md">study/hsr_buildout.md</a>) builds them anyway, as a choice to connect the state, from money of their own. Switch the levers to see what each one buys.</p>
+  <p id="wit-intro">The branch corridors (Oklahoma City, Laredo, the Valley, the Gulf to Corpus Christi, Abilene, Lubbock and Amarillo, El Paso) mostly return less than they cost on their own. The whole-map plan (<a href="https://github.com/dgoodenough/texas-transit/blob/main/study/hsr_buildout.md">study/hsr_buildout.md</a>) builds them to connect the whole state, with money of their own. Switch the levers to see what each one buys.</p>
   <p class="lede" id="wit-lede"></p>
   <div class="levers" id="levers">
     <div><span class="eyebrow">High-speed costs</span><div class="chips" data-lever="costs"><button type="button" data-v="high">As built today</button><button type="button" data-v="central">A delivery office that learns</button></div></div>
@@ -242,9 +242,9 @@ a{color:var(--metro)}
 <details class="sec" id="d-cv">
   <summary><h2 id="cv">What to keep in mind</h2><span class="more"></span></summary>
   <ul class="caveats">
-    <li>Benefits are travellers' gain plus wider benefits: congestion, crashes and emissions avoided for every car-km off the road and air passenger-km out of the sky, and agglomeration for urban and high-speed lines. These are allowances from US and UK practice, not modelled traffic; halve them and fewer still would pay. Even with them, only <span id="cv-pays">a few</span> projects pay for themselves: everything else is built on the plan's premise, spending DFW's rate, in the order that buys the most.</li>
+    <li>Benefits are travellers' gain plus wider benefits: congestion, crashes and emissions avoided for every car-km off the road and air passenger-km out of the sky, and agglomeration for urban and high-speed lines. These are allowances from US and UK practice, not modelled traffic, and with half of them fewer lines would pay for themselves. With them, <span id="cv-pays">a few</span> projects return more than they cost. The rest return part of their cost, and are built because the plan spends at DFW's rate, in the order that buys the most.</li>
     <li>Land tax near new urban stations (a Tax Increment Reinvestment Zone on the rise in value plus a small Public Improvement District assessment, borrowed against when the line opens) pays about <span id="cv-tax">a fifth</span> of the urban lines' capital. It assumes cities form the districts and the uplift arrives with the line.</li>
-    <li>These lines are ranked against each other, not against roads. <a href="https://github.com/dgoodenough/texas-transit/blob/main/study/highway_cutover.md">The highway study</a> sets the metro lines against widening a freeway: a lane that stays uncongested beats most of them, and one that fills with new traffic usually loses.</li>
+    <li>These lines are ranked against each other, not against roads. <a href="https://github.com/dgoodenough/texas-transit/blob/main/study/highway_cutover.md">The highway study</a> sets the metro lines against widening a freeway. They usually return more than a lane that fills up with new traffic, as research finds new lanes do; a lane that stayed clear for 50 years would return more than most of them.</li>
     <li>Dallas-Fort Worth runs DFW Transit's 2 million riders plan on its own timetable; what it doesn't spend, and its stations' land-tax bonds, go to the rest of the state. The statewide stations meet its network on foot: Dallas high-speed beside Union Station, Fort Worth at Fort Worth Central, Denton at its transit center, once the Oklahoma City line is built (<span id="cv-okc">late</span> in the best-ratio order).</li>
     <li>An urban trip is worth about $12 in all (its rider's $8 and $4 to everyone else), an intercity trip $40-80 to its traveller. So the order still favours the Triangle's high-speed lines; the metros-first scenario shows the other way round.</li>
     <li>Operating cost is outside the capital budget, as in DFW Transit. By 2100 the lines statewide, DFW included, cost about <span id="cv-gap">$8B</span> a year more to run than they take in fares, and no budget pays that yet.</li>
@@ -328,9 +328,9 @@ Promise.all([fetch("data/map.json").then(r => r.json()), fetch(growthData("timel
       const late = ids.map(id => `${short(id)} ${rw[id] ? rw[id][1] : "not by 2100"}`);
       const bcr = T.connectivity.map(id => (WP[id] || {}).bcr).filter(v => v != null);
       const fail = bcr.filter(v => v < 1).length;
-      document.getElementById("wit-intro").innerHTML = `In one statewide queue, best ratio first, the ${T.connectivity.length} branch corridors open late or not at all (${late.join(", ")}), and `
-        + (fail === bcr.length ? `none passes a benefit-cost test on its own (ratios ${Math.min(...bcr).toFixed(2)} to ${Math.max(...bcr).toFixed(2)})` : `${fail} of ${bcr.length} fail a benefit-cost test on their own`)
-        + `. The cabinet's plan (<a href="https://github.com/dgoodenough/texas-transit/blob/main/study/hsr_buildout.md">study/hsr_buildout.md</a>) builds them anyway, as a choice to connect the state, from money of their own. Switch the levers to see what each one buys.`;
+      document.getElementById("wit-intro").innerHTML = `In one statewide queue, best ratio first, the ${T.connectivity.length} branch corridors open later (${late.join(", ")}), and `
+        + (fail === bcr.length ? `each returns part of its cost in benefits (ratios ${Math.min(...bcr).toFixed(2)} to ${Math.max(...bcr).toFixed(2)})` : `${bcr.length - fail} of ${bcr.length} return more than they cost`)
+        + `. The whole-map plan (<a href="https://github.com/dgoodenough/texas-transit/blob/main/study/hsr_buildout.md">study/hsr_buildout.md</a>) builds them to connect the whole state, with money of their own. Switch the levers to see what each one buys.`;
     }
     function renderLevers() {
       document.querySelectorAll("#levers .chips").forEach(c => c.querySelectorAll("button").forEach(b =>

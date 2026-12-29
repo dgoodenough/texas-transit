@@ -36,12 +36,11 @@ class HighwayCutoverTests(unittest.TestCase):
         res, n = self.R["res"], len(self.R["P"])
         self.assertEqual([len(res[k]["above"]) for k in ("partial", "law", "law_worst")], [n] * 3)
         self.assertGreater(res["base"]["h"], self.R["together"])
-        self.assertLess(len(res["base"]["above"]), n / 2)   # docs/index.html and docs/plan.html say so too
+        self.assertLess(len(res["base"]["above"]), n / 2)   # docs/plan.html says so too
 
-    def test_the_story_and_the_plan_link_to_it(self):
-        for page in ("index", "plan"):
-            with open(os.path.join(ROOT, "docs", f"{page}.html"), encoding="utf-8") as f:
-                self.assertEqual(f.read().count("blob/main/study/highway_cutover.md"), 1, page)
+    def test_the_plan_page_links_to_it(self):
+        with open(os.path.join(ROOT, "docs", "plan.html"), encoding="utf-8") as f:
+            self.assertEqual(f.read().count("blob/main/study/highway_cutover.md"), 1)
 
 
 if __name__ == "__main__":

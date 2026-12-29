@@ -49,7 +49,6 @@ th:first-child,td:first-child{text-align:left}
 th{font-family:var(--display);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .tw{overflow-x:auto;border-top:2px solid var(--ink)}
 .note{font-size:14px;color:var(--muted)}
-.honest{border-left:4px solid var(--accent);padding:4px 0 4px 18px;display:flex;flex-direction:column;gap:12px}
 .go{display:flex;flex-wrap:wrap;gap:10px}
 .go a{display:inline-block;padding:10px 16px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600}
 .go a.primary{background:var(--ink);color:var(--bg)}
@@ -143,24 +142,6 @@ a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
   </dl>
 </section>
 
-<section aria-labelledby="h-honest">
-  <div class="eyebrow">The honest part</div>
-  <h2 id="h-honest">What would embarrass this plan in a hearing</h2>
-  <div class="honest">
-    <p id="honest-gap"></p>
-    <p id="honest-gate"></p>
-    <p>The wider benefits (congestion, crashes and emissions avoided, and the economic boost of bigger, better-connected cities) are
-      allowances from US and UK practice, not modelled traffic, and they're about a third of the benefits. The table above shows
-      the plan with them halved.</p>
-    <p>Would the money do more widening freeways? That depends on whether the new lanes stay clear. Lanes that did for 50 years
-      would return more than most of these metro lines. Lanes that fill up again, as the research says they do, usually return less.
-      <a href="https://github.com/dgoodenough/texas-transit/blob/main/study/highway_cutover.md">The highway study</a> has the numbers and the exceptions.</p>
-    <p>The governor's cabinet has reviewed the plan three times. Its answers, and what every test found, are in
-      <a href="https://github.com/dgoodenough/texas-transit/blob/main/study/third_session.md">the third session</a> and
-      <a href="https://github.com/dgoodenough/texas-transit/blob/main/study/second_session.md#what-came-of-it">what came of the second</a>.</p>
-  </div>
-</section>
-
 <section aria-labelledby="h-go">
   <div class="eyebrow">See it yourself</div>
   <h2 id="h-go">Drag the year, pick a schedule, plan a trip</h2>
@@ -242,14 +223,6 @@ Promise.all([fetch(growthData("timeline")).then(r => r.json()), fetch(growthData
     return `<tr><td>${LAB[k]}</td><td>${money(s.pv)}</td><td>${money(s.pv_half_wider)}</td><td>${((y50.urban_trips_day + y50.dfw_trips_day) / 1e6).toFixed(1)}M</td>`
       + `<td>${(y100.intercity_trips_year / 1e6).toFixed(0)}M</td></tr>`;
   }).join("");
-  document.getElementById("honest-gap").innerHTML = `<b>Running it costs more than fares bring in:</b> about ${money(last.opex - last.fares)} a year `
-    + `by 2100, statewide. Under the whole map, the money it never spends can be banked as an endowment that pays that gap for good; `
-    + `under the other schedules nothing in the plan pays it yet.`;
-  const ps = T.projects.filter(p => S.when[p.id] && p.bcr_stress != null);
-  const pass = ps.filter(p => p.bcr_stress >= 0.8).length;
-  document.getElementById("honest-gate").innerHTML = `<b>Few projects survive bad luck:</b> with costs 45% over the estimate and riders 30% under it, `
-    + `${pass} of ${ps.length} projects still return 80 cents on the dollar. So the plan commits to construction only when a project's `
-    + `refreshed numbers, at 30% design, clear that bar; until then it protects the right-of-way and does the design.`;
   growthSwitch(T);
 }).catch(e => { document.getElementById("buys-note").textContent = "The plan's numbers didn't load: " + e; });
 </script>
